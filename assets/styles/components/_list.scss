@@ -1,3 +1,42 @@
 //////////////
 //// List ////
 //////////////
+
+@use '../base/mixins' as mixins;
+
+.list-block {
+    h2, h3, h4, h5, h6 {
+        color: var(--color-primary);
+        margin-bottom: var(--spacer-4);
+    }
+
+    ul {
+        border-left: 0.1rem solid var(--color-primary);
+        list-style: none;
+        margin: 0 0 0 0.2rem;
+
+        li:not(:last-child) {
+            margin-bottom: 1rem;
+        }
+    }
+}
+
+.list-triangle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacer-3);
+    padding-left: 0;
+
+    li {
+        display: inline-flex;
+        gap: var(--spacer-2);
+
+        &::before {
+            @include mixins.icon-triangle(
+                $color: var(--color-white),
+                $margin: 0.7rem 0 0,
+                $size: 0.6rem,
+            );
+        }
+    }
+}

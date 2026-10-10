@@ -2,26 +2,76 @@
 //// Title ////
 ///////////////
 
-h1 {
-    align-items: center;
-    display: flex;
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-bold);
-    margin-bottom: 0;
-    min-height: 13.25rem;
-    position: relative;
-
-    &::before {
-        color: var(--color-gray-700);
-        content: 'H1';
-        font-size: 15rem;
-        left: -1rem;
-        position: absolute;
-        z-index: -1;
-    }
-}
+@use '../vendors/bootstrap/bootstrap' as *;
+@use '../base/mixins' as mixins;
 
 h1,
 h1 + p {
     padding-left: 8vw;
+}
+
+h1 {
+    @include mixins.sectionTitle(
+        $bg-position: -1rem,
+    );
+
+    @include media-breakpoint-down(md) {
+        font-size: 2.2rem;
+        margin-top: var(--spacer-7);
+        min-height: 3.25rem;
+
+        &::before {
+            font-size: 12rem;
+        }
+
+        h1,
+        h1 + p {
+            padding-left: 2vw;
+        }
+    }
+
+    margin-bottom: var(--spacer-3);
+
+    + p {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+h2 {
+    @include mixins.sectionTitle(
+        $font-size: 2.5rem,
+        $before-content: counter(heading, decimal-leading-zero),
+        $before-font-size: 10rem,
+    );
+
+    counter-increment: heading;
+
+    &::after {
+        @include mixins.icon-triangle(
+            $left: -2.5rem,
+            $margin: var(--spacer-3) 0 0,
+            $position: absolute,
+            $size: 1.2rem,
+        );
+    }
+
+    @include media-breakpoint-down(md) {
+        font-size: var(--spacer-5);
+        min-height: 8.5rem;
+
+        span {
+            margin-left: var(--spacer-4);
+        }
+
+        &::before {
+            font-size: 7rem;
+        }
+
+        &::after {
+            left: -0.5rem;
+            margin-top: 0.8rem;
+            border-width: var(--spacer-3) var(--spacer-3) 0;
+        }
+    }
 }

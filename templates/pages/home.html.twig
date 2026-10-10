@@ -12,18 +12,85 @@
 
 {% block content %}
     <section class="section">
-        <h1>Développement Symfony,<br>Formation et accompagnement</h1>
+        <h1><span>Développement Symfony,<br>Formation et accompagnement</span></h1>
 {#        {{ page.content|raw }}#}
         <p class="fs-4">
             Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet <a href="#">dolore</a> magna aliquam erat volutpat.
         </p>
     </section>
 
-    {% for section in sections %}
+    <section class="section">
+        <h2><span>Les prestations</span></h2>
+        <div class="row g-5">
+            <div class="col-12 col-lg-6 list-block">
+                <h3>Développement Symfony</h3>
+                <ul>
+                    <li>Création de site web</li>
+                    <li>Reprise et maintenance de projets Symfony</li>
+                    <li>Renfort pour vos équipes</li>
+                </ul>
+            </div>
+            <div class="col-12 col-lg-6 list-block">
+                <h3>Formation</h3>
+                <ul>
+                    <li>Formation en entreprise</li>
+                    <li>Mentorat</li>
+                    <li>Sous-traitance pour d'autres organismes de formation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2><span>Les humains</span></h2>
+        <div class="row g-5">
+            <div class="col-12 col-lg-6">
+                <div class="card-white h-100">
+                    {{ include('fragments/_card-corner.html.twig') }}
+
+                    <div class="card-title">
+                        <h3>L'équipe</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>
+                            <span class="fs-5 fw-medium ">Rémi Jarjat</span>
+                            <br>
+                            Développeur web spécialisé Symfony depuis 2011.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 ps-0">
+                            <a href="#" target="_blank" class="text-decoration-none">LinkedIn <i class="fa-sharp fa-light fa-link"></i></a>
+                            |
+                            <a href="#" target="_blank" class="text-decoration-none">GitHub (personnel) <i class="fa-sharp fa-light fa-link"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="card-pink h-100">
+                    {{ include('fragments/_card-corner.html.twig') }}
+
+                    <div class="card-title">
+                        <h3>Les amis/collègue</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="list-triangle">
+                            <li>Tristan Nutchey</li>
+                            <li><a href="#" target="_blank" class="link-light text-decoration-none">L'Atelier du numérique <i
+                                        class="fa-sharp fa-light fa-link"></i></a>
+                            </li>
+                            <li>Et bien d'autres ;)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   {# {% for section in sections %}
         {{ include('pages/sections/' ~ section.type.value ~ '.html.twig', {
             section: section,
             page: page,
         }, with_context=false) }}
-    {% endfor %}
+    {% endfor %}#}
 
 {% endblock %}

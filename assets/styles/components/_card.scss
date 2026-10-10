@@ -1,3 +1,23 @@
 //////////////
 //// Card ////
 //////////////
+
+@use '../base/mixins' as mixins;
+
+[class^="card-"] {
+    position: relative;
+}
+
+.card-white {
+    @include mixins.card-corner();
+}
+
+.card-primary,
+.card-pink {
+    @include mixins.card-corner(
+        $color-card: var(--color-primary),
+        $color-corner: var(--color-primary-darker),
+        $color-title: var(--color-white),
+        $color-text: var(--color-white),
+    );
+}

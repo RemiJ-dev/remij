@@ -32,36 +32,48 @@
         width: 31rem;
 
         @include media-breakpoint-down(xxl) {
-            top: -13rem;
+            top: -17rem;
         }
 
         &-1 {
-            --link-spacing: 29rem;
+            --link-spacing: 31rem;
 
             right: calc(var(--container-margin) + var(--link-spacing));
 
             @include media-breakpoint-down(xxl) {
-                --link-spacing: 21rem;
+                --link-spacing: 20rem;
+            }
+
+            @include media-breakpoint-down(xl) {
+                --link-spacing: 20.5rem;
             }
         }
 
         &-2 {
-            --link-spacing: 19rem;
+            --link-spacing: 20.5rem;
 
             right: calc(var(--container-margin) + var(--link-spacing));
 
             @include media-breakpoint-down(xxl) {
-                --link-spacing: 11.5rem;
+                --link-spacing: 9.5rem;
+            }
+
+            @include media-breakpoint-down(xl) {
+                --link-spacing: 10rem;
             }
         }
 
         &-3 {
-            --link-spacing: 9rem;
+            --link-spacing: 10rem;
 
             right: calc(var(--container-margin) + var(--link-spacing));
 
             @include media-breakpoint-down(xxl) {
-                --link-spacing: 1rem;
+                --link-spacing: -0.5rem;
+            }
+
+            @include media-breakpoint-down(xl) {
+                --link-spacing: 0rem;
             }
         }
 
@@ -71,12 +83,45 @@
             right: calc(var(--container-margin) - var(--link-spacing));
 
             @include media-breakpoint-down(xxl) {
-                --link-spacing: 11rem;
+                --link-spacing: 13.5rem;
+            }
+
+            @include media-breakpoint-down(xl) {
+                --link-spacing: 13rem;
             }
         }
 
         @include media-breakpoint-up(lg) {
             display: block;
         }
+    }
+}
+
+.bg-left,
+.bg-right {
+    position: absolute;
+    z-index: 0;
+    overflow: hidden;
+    width: calc(var(--container-margin) - 1rem);
+
+    img {
+        max-width: 10rem;
+    }
+}
+
+.bg-left {
+    left: 0;
+
+    img {
+        margin-top: 16rem;
+    }
+}
+
+.bg-right {
+    right: 0;
+    text-align: right;
+
+    img {
+        margin-top: 6rem;
     }
 }

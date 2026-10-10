@@ -3,21 +3,33 @@
 ////////////////
 
 @mixin icon-triangle(
+    $color: var(--color-primary),
+    $left: 0,
+    $margin: 0,
+    $position: relative,
     $size: var(--spacer-3),
-    $position: 0,
 ) {
-    border-color: var(--color-primary) transparent transparent;
+    border-color: $color transparent transparent;
     border-style: solid;
     border-width: $size $size 0;
+    content: '';
+    display: block;
     height: 0;
-    margin: $position;
+    left: $left;
+    margin: $margin;
+    position: $position;
     transform: rotate(-45deg);
     width: 0;
 }
 
-@mixin mobile-nav() {
+@mixin nav-bg() {
     backdrop-filter: blur(0.6rem);
     background-color: hsla(210, 12%, 10%, 0.9);
+}
+
+@mixin mobile-nav() {
+    @include nav-bg();
+
     max-width: 100vw !important;
 
     .navbar-brand {
@@ -28,5 +40,98 @@
             min-width: 5rem;
             width: 30% !important;
         }
+    }
+}
+
+@mixin sectionTitle(
+    $font-size: var(--font-size-xl),
+    $font-weight: var(--font-weight-bold),
+    $min-height: 13.25rem,
+    $before-content: 'H1',
+    $before-font-size: 15rem,
+    $bg-position: -0.5rem,
+) {
+    align-items: center;
+    display: flex;
+    font-size: $font-size;
+    font-weight: $font-weight;
+    margin-bottom: 0;
+    min-height: $min-height;
+    position: relative;
+
+    &::before {
+        color: var(--color-gray-700);
+        content: $before-content;
+        font-size: $before-font-size;
+        left: $bg-position;
+        position: absolute;
+    }
+
+    span {
+        z-index: 1;
+    }
+}
+
+@mixin svgbox($width: 100%, $height: 100%, $display: block) {
+    display: $display;
+    width: $width;
+    padding-bottom: $height;
+
+    @if $display == 'inline-block' {
+        vertical-align: top;
+    }
+}
+
+@mixin card-corner(
+    $color-card: var(--color-white),
+    $color-corner: var(--color-gray-300),
+    $color-title: var(--color-primary),
+    $color-text: var(--color-gray-900),
+    $corner-size: var(--spacer-6),
+) {
+    --corner-size: #{$corner-size};
+
+    .card-bg {
+        background-color: $color-card;
+        height: calc(100% - var(--corner-size));
+        position: absolute;
+        top: var(--corner-size);
+        width: 100%;
+    }
+
+    .card-bg-corner {
+        background-color: $color-card;
+        display: flex;
+        height: var(--corner-size);
+        justify-content: flex-end;
+        top: calc(-1 * var(--corner-size));
+        width: calc(100% - var(--corner-size));
+
+        .svgbox {
+            height: 100%;
+            right: calc(-1 * var(--corner-size));
+            width: var(--corner-size);
+
+            svg {
+                color: $color-corner;
+            }
+        }
+    }
+
+    .card-title {
+        color: $color-title;
+        max-width: calc(100% - var(--corner-size) - var(--spacer-4));
+        padding: var(--spacer-3) var(--spacer-4) 0;
+
+        h2, h3, h4, h5, h6 {
+            font-weight: var(--font-weight-medium);
+            margin-bottom: 0;
+        }
+    }
+
+    .card-content {
+        color: $color-text;
+        margin-top: -0.5px;
+        padding: var(--spacer-3) var(--spacer-4);
     }
 }

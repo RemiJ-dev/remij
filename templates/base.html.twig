@@ -47,6 +47,7 @@
           data-scroll-state-active-class="is-scrolled"
           data-scroll-state-target-value="header"
     >
+        {{ include('layout/_main-nav-active.html.twig') }}
         {{ include('layout/_bg.html.twig') }}
 
         {% block header %}
@@ -54,6 +55,8 @@
         {% endblock %}
 
         <main class="container main">
+{#            <div class="bg-main"></div>#}
+
             {{ include('layout/_breadcrumb.html.twig') }}
 
             {{ include('layout/_flashes.html.twig') }}

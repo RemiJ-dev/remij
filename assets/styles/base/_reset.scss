@@ -12,6 +12,7 @@
 // elements
 html {
     box-sizing: border-box;
+    height: 100%;
     min-height: 100vh;
     overflow: hidden !important;
 }
@@ -23,14 +24,14 @@ body {
     flex-direction: column;
     height: 100dvh;
     min-height: 100vh;
-    overflow: hidden scroll;
+    overflow: hidden auto;
     position: relative;
     scroll-behavior: smooth;
 }
 
 main {
+    counter-reset: heading;
     flex-grow: 1;
-    min-height: calc(100vh - 7rem);
     padding-bottom: var(--bs-gutter-x);
     padding-top: var(--bs-gutter-x);
 }
@@ -42,13 +43,12 @@ main {
 }
 
 a {
-    color: var(--color-primary);
-    text-decoration: underline;
+    color: var(--color-link-dark);
 
     &:hover,
     &:focus,
     &:active {
-        color: var(--color-secondary);
+        color: var(--color-link-light)
     }
 }
 

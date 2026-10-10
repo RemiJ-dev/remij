@@ -1,0 +1,13 @@
+//////////////
+//// Link ////
+//////////////
+
+.link-light {
+    color: var(--color-link-light) !important;
+
+    &:hover,
+    &:active,
+    &:focus {
+        color: color-mix(in oklab, var(--color-link-light) 80%, white 20%) !important;
+    }
+}
