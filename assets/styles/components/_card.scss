@@ -2,22 +2,160 @@
 //// Card ////
 //////////////
 
-@use '../base/mixins' as mixins;
 
-[class^="card-"] {
+//////////////
+//// Card ////
+//////////////
+
+.card-corner {
+    // Dimensions
+    --card-corner-size: var(--spacer-6);
+    --card-border-width: 0.15rem;
+
+    // Colors
+    --card-color: var(--color-white);
+    --card-corner-color: var(--color-gray-300);
+    --card-title-color: var(--color-primary);
+    --card-text-color: var(--color-gray-900);
+
+    // Glass effect
+    --card-glass-color: hsla(210, 12%, 10%, 0.2);
+    --card-glass-blur: 0.6rem;
+
     position: relative;
-}
 
-.card-white {
-    @include mixins.card-corner();
-}
+    ///////////////////
+    //// Structure ////
+    ///////////////////
 
-.card-primary,
-.card-pink {
-    @include mixins.card-corner(
-        $color-card: var(--color-primary),
-        $color-corner: var(--color-primary-darker),
-        $color-title: var(--color-white),
-        $color-text: var(--color-white),
-    );
+    .card-bg {
+        height: calc(100% - var(--card-corner-size));
+        position: absolute;
+        top: var(--card-corner-size);
+        width: 100%;
+    }
+
+    .card-bg-corner {
+        backdrop-filter: blur(var(--card-glass-blur));
+        display: flex;
+        height: var(--card-corner-size);
+        justify-content: flex-end;
+        position: relative;
+        top: calc(-1 * var(--card-corner-size));
+        width: calc(100% - var(--card-corner-size));
+
+        .svgbox {
+            color: var(--card-corner-color);
+            height: 100%;
+            min-height: var(--card-corner-size);
+            right: calc(-1 * var(--card-corner-size));
+            width: var(--card-corner-size);
+        }
+    }
+
+    .card-title {
+        color: var(--card-title-color);
+        max-width: calc(100% - var(--card-corner-size) - var(--spacer-4));
+        padding: var(--spacer-3) var(--spacer-4) 0;
+        position: relative;
+
+        :is(h2, h3, h4, h5, h6) {
+            margin-bottom: 0;
+        }
+    }
+
+    .card-content {
+        color: var(--card-text-color);
+        margin-top: -0.5px;
+        padding: var(--spacer-3) var(--spacer-4);
+        position: relative;
+    }
+
+    ////////////////////////
+    //// Color variants ////
+    ////////////////////////
+
+    &--primary,
+    &--pink {
+        --card-color: var(--color-primary);
+        --card-corner-color: var(--color-primary-darker);
+        --card-title-color: var(--color-white);
+        --card-text-color: var(--color-white);
+    }
+
+    ///////////////////////
+    //// Filled style ////
+    ///////////////////////
+
+    &:not(.card-corner--outlined) {
+        .card-bg,
+        .card-bg-corner {
+            background-color: var(--card-color);
+        }
+
+        .card-title {
+            :is(h2, h3, h4, h5, h6) {
+                font-weight: var(--font-weight-medium);
+            }
+        }
+    }
+
+    /////////////////////////
+    //// Outlined style ////
+    /////////////////////////
+
+    &--outlined {
+        --card-corner-color: var(--card-color);
+        --card-title-color: var(--card-color);
+        --card-text-color: var(--color-white);
+
+        .card-bg,
+        .card-bg-corner {
+            border-color: var(--card-color);
+            border-style: solid;
+        }
+
+        .card-bg {
+            border-width:
+                0
+                var(--card-border-width)
+                var(--card-border-width)
+                var(--card-border-width);
+
+            &::before {
+                backdrop-filter: blur(var(--card-glass-blur));
+                background-color: var(--card-glass-color);
+                content: '';
+                display: block;
+                height: 100%;
+                position: absolute;
+                width: 100%;
+            }
+        }
+
+        .card-bg-corner {
+            background-color: var(--card-glass-color);
+            border-width:
+                var(--card-border-width)
+                0
+                0
+                var(--card-border-width);
+
+            left: calc(-1 * var(--card-border-width));
+            width: calc(
+                100% - var(--card-corner-size)
+                + var(--card-border-width) * 2
+            );
+
+            .svgbox svg {
+                stroke: var(--card-color);
+                stroke-width: var(--card-border-width);
+                top: calc(-1 * var(--card-border-width));
+            }
+        }
+
+        .card-content {
+            padding: var(--spacer-5) var(--spacer-4) var(--spacer-3);
+        }
+    }
 }
