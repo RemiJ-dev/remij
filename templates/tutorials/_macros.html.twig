@@ -1,5 +1,5 @@
 {% macro show(tutorial) %}
-    <article class="card my-4">
+    <article class="card my-4" data-section-highlight-target="item">
         {% if tutorial.image %}
             <img src="{{ tutorial.image }}" alt="{{ tutorial.title }}" class="card-img-top" />
         {% endif %}

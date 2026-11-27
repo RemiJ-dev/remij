@@ -1,0 +1,13 @@
+///////////////////
+//// Highlight ////
+///////////////////
+
+[data-section-highlight-target="item"] {
+    opacity: 0.3;
+    transition: opacity ease 1s;
+
+    &.active {
+        opacity: 1;
+        transition: opacity ease 0.25s;
+    }
+}
