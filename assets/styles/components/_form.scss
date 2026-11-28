@@ -39,3 +39,10 @@
         }
     }
 }
+
+.form-text {
+    &.help-text {
+        color: var(--color-gray-600);
+        font-size: var(--font-size-xs);
+    }
+}

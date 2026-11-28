@@ -3,7 +3,7 @@
 ////////////////
 
 .btn {
-    &:not(.btn-link, .btn-close) {
+    &:not(.btn-link, .btn-close, [class*="btn-outline-"]) {
         border: 0;
         border-radius: 0;
         color: var(--color-white) !important;
