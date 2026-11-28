@@ -1,0 +1,19 @@
+{% use 'bootstrap_5_layout.html.twig' %}
+
+{% block form_row_render %}
+    {% set row_class = row_class|default(row_attr.class|default('mb-3')|trim) %}
+
+    {% if compound or 'form-floating' in row_class or 'input-group' in row_class %}
+        {{ parent() }}
+    {% else %}
+        <div {% with { attr: row_attr|merge({ class: row_class }) } %}{{ block('attributes') }}{% endwith %}>
+            <div class="form-group">
+                {{ form_label(form) }}
+                {{ form_widget(form, widget_attr) }}
+            </div>
+
+            {{ form_help(form) }}
+            {{ form_errors(form) }}
+        </div>
+    {% endif %}
+{% endblock %}

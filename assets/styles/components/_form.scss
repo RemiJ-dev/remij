@@ -1,3 +1,41 @@
 //////////////
 //// Form ////
 //////////////
+
+.form-group {
+    --required-color: var(--color-danger);
+
+    &:has(.form-control:required:valid) {
+        --required-color: var(--color-success);
+    }
+
+    .form-label.required::after {
+        background-color: var(--required-color);
+        border-radius: 50%;
+        content: '';
+        display: inline-block;
+        height: 0.5rem;
+        margin-left: var(--spacer-2);
+        transition: background-color var(--delay-button-transition) ease;
+        vertical-align: middle;
+        width: 0.5rem;
+    }
+
+    .form-control {
+        border-radius: 0;
+    }
+
+    input,
+    textarea,
+    select {
+        &.form-control {
+            backdrop-filter: blur(var(--card-glass-blur));
+            background-color: var(--card-glass-color);
+            transition: var(--delay-button-transition);
+
+            &:focus-within {
+                background-color: hsla(210, 12%, 10%, 0.5);;
+            }
+        }
+    }
+}

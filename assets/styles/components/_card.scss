@@ -15,10 +15,6 @@
     --card-title-color: var(--color-primary);
     --card-text-color: var(--color-gray-900);
 
-    // Glass effect
-    --card-glass-color: hsla(210, 12%, 10%, 0.2);
-    --card-glass-blur: 0.6rem;
-
     counter-increment: card-number;
     position: relative;
 

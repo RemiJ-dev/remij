@@ -4,7 +4,7 @@ imports:
 twig:
     strict_variables: true
     default_path: '%kernel.project_dir%/templates'
-    form_themes: ['bootstrap_5_layout.html.twig']
+    form_themes: ['form/theme.html.twig']
     file_name_pattern: '*.twig'
 
 when@test:

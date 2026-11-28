@@ -154,4 +154,8 @@ $line-height-base: 1.3;
 
     // Header
     --header-height: 6rem;
+
+    // Glass effect
+    --card-glass-color: hsla(210, 12%, 10%, 0.2);
+    --card-glass-blur: 0.6rem;
 }

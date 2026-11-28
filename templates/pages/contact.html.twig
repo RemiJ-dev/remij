@@ -5,17 +5,63 @@
 {% block meta_title page.title ~ ' - ' ~ parent() %}
 
 {% block content %}
+{#    {{ page.content|raw }}#}
 
-    {{ page.content|raw }}
+    <section class="section">
+        <h1><span>{{ pageTitle }}</span></h1>
 
-    {{ form_start(form) }}
+        <p>Pour me contacter, vous pouvez <a href="mailto:bonjour@remij.dev">m'envoyer un e-mail</a> ou remplir le formulaire de contact suivant. Rien n'est stocké sur ce site, le formulaire m'envoie un e-mail directement.</p>
+    </section>
+
+    {% block before_content %}{% endblock before_content %}
+
+    <section class="section">
+        {{ form_start(form) }}
+
         {{ form_errors(form) }}
-        {{ form_row(form.name, { label: 'contact.form.name', attr: { autocomplete: 'name' } }) }}
-        {{ form_row(form.email, { label: 'contact.form.email', attr: { autocomplete: 'email' } }) }}
-        {{ form_row(form.subject, { label: 'contact.form.subject' }) }}
-        {{ form_row(form.message, { label: 'contact.form.message', attr: { rows: 6 } }) }}
-        {{ form_row(form.captcha, { label: 'contact.form.captcha' }) }}
-        <button type="submit" class="btn btn-primary">{{ 'contact.form.submit'|trans }}</button>
-    {{ form_end(form) }}
 
+        <div class="row g-4">
+            {{ form_row(form.name, {
+                label: 'contact.form.name',
+                attr: { autocomplete: 'name' },
+                row_attr: { class: 'col-12 col-md-6' }
+            }) }}
+
+            {{ form_row(form.email, {
+                label: 'contact.form.email',
+                attr: { autocomplete: 'email' },
+                row_attr: { class: 'col-12 col-md-6' }
+            }) }}
+
+            {{ form_row(form.subject, {
+                label: 'contact.form.subject',
+                row_attr: { class: 'col-12' }
+            }) }}
+
+            {{ form_row(form.message, {
+                label: 'contact.form.message',
+                help: 'Au moins 10 caractères',
+                attr: {
+                    rows: 6,
+                    minlength: 10
+                },
+                row_attr: { class: 'col-12' }
+            }) }}
+
+
+            {{ form_row(form.captcha, {
+                label: 'contact.form.captcha',
+                row_attr: { class: 'col-12 col-md' }
+            }) }}
+
+            <div class="col-12 col-md-auto d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100 w-md-auto">
+                    <i class="fa-sharp fa-light fa-paper-plane fs-6"></i>
+                    {{ 'contact.form.submit'|trans }}
+                </button>
+            </div>
+        </div>
+
+        {{ form_end(form) }}
+    </section>
 {% endblock %}
