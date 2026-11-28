@@ -1,3 +1,51 @@
 ////////////////
 //// Button ////
 ////////////////
+
+.btn {
+    border: 0;
+    border-radius: 0;
+    color: var(--color-white) !important;
+    margin-left: 0;
+    position: relative;
+    transition: var(--delay-resize-transition);
+
+    &::before,
+    &::after {
+        aspect-ratio: 1;
+        background-color: inherit;
+        content: '';
+        display: block;
+        height: 100%;
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        position: absolute;
+        transform-origin: top right;
+    }
+
+    &::before {
+        left: calc(100% - 0.5px);
+        mask-image: url('../images/layout/link-part-1.svg');
+        top: 0;
+    }
+
+    &::after {
+        left: calc(100% - 0.2em);
+        mask-image: url('../images/layout/link-part-2.svg');
+        top: 0.2em;
+        transform: scale(0.8);
+        transition: all var(--delay-button-transition) ease;
+    }
+
+    &:is(:hover, :focus-visible) {
+        margin-left: var(--spacer-1);
+
+        &::after {
+            background-color: var(--color-white);
+            left: calc(100% - 0.5px);
+            top: 0;
+            transform: scale(1);
+        }
+    }
+}

@@ -67,7 +67,9 @@
         position: absolute;
     }
 
-    span {
+    span,
+    a {
+        color: var(--color-white);
         z-index: 1;
     }
 }

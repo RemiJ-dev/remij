@@ -5,16 +5,37 @@
 @use '../vendors/bootstrap/bootstrap' as *;
 
 @include media-breakpoint-up(md) {
-    html,
-    body {
-        background-image: url('../images/layout/bg.svg');
+    html {
+        background-color: var(--color-dark);
     }
 
     body {
-        background-position: top center;
-        background-repeat: no-repeat;
-        background-size: 100vw auto;
-        background-attachment: local;
+        --bg-top-height: 30vw;
+
+        background-image:
+            url('../images/layout/bg-element-top.svg'),
+            linear-gradient(var(--color-dark), var(--color-dark)),
+            url('../images/layout/bg-content.svg');
+
+        background-position:
+            right top,
+            top center,
+            center var(--bg-top-height);
+
+        background-repeat:
+            no-repeat,
+            no-repeat,
+            repeat-y;
+
+        background-size:
+            var(--bg-top-height) auto,
+            auto var(--bg-top-height),
+            100vw auto;
+
+        background-attachment:
+            local;
+
+        background-color: var(--bg-color);
     }
 }
 

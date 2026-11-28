@@ -38,7 +38,7 @@ h1 {
     }
 }
 
-h2 {
+.section-title {
     @include mixins.sectionTitle(
         $font-size: 2.5rem,
         $before-content: counter(heading, decimal-leading-zero),
@@ -75,3 +75,5 @@ h2 {
         }
     }
 }
+
+

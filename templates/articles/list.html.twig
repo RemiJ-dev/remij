@@ -7,11 +7,16 @@
 {% block meta_title pageTitle ~ ' - ' ~ parent() %}
 
 {% block content %}
-    <h1>{{ pageTitle }}</h1>
+    <section class="section">
+        <h1><span>{{ pageTitle }}</span></h1>
+        <p class="fs-4">
+            Now that there is the Tec-9, a crappy spray gun from South Miami. This gun is advertised as the most popular gun in American crime. Do you believe that shit? It actually says that in the little book that comes with it: the most popular gun in American crime. Like they're actually proud of that shit.
+        </p>
+    </section>
 
     {% block before_content %}{% endblock before_content %}
 
-    <main class="articles">
+    <section class="section d-flex flex-column gap-5">
         {{ list(articles) }}
-    </main>
+    </section>
 {% endblock %}

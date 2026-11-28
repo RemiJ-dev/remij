@@ -49,6 +49,15 @@ $font-family-monospace: variables.$font-family-monospace;
 $font-family-base: variables.$font-family-base;
 
 $font-size-base: variables.$font-size-base;
+$font-sizes: (
+    1: variables.$font-size-xxl,
+    2: variables.$font-size-xl,
+    3: variables.$font-size-lg,
+    4: variables.$font-size-md,
+    5: variables.$font-size-base,
+    6: variables.$font-size-sm,
+    7: variables.$font-size-xs
+);
 
 $font-weight-lighter: variables.$font-weight-lighter;
 $font-weight-light: variables.$font-weight-light;

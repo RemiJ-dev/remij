@@ -2,10 +2,7 @@
 //// Card ////
 //////////////
 
-
-//////////////
-//// Card ////
-//////////////
+@use '../vendors/bootstrap/bootstrap' as *;
 
 .card-corner {
     // Dimensions
@@ -22,11 +19,34 @@
     --card-glass-color: hsla(210, 12%, 10%, 0.2);
     --card-glass-blur: 0.6rem;
 
+    counter-increment: card-number;
     position: relative;
 
     ///////////////////
     //// Structure ////
     ///////////////////
+
+    .card-content-wrapper {
+        position: relative;
+
+        &::before {
+            backdrop-filter: blur(0);
+            color: color-mix(in srgb, var(--color-gray-700) 30%, transparent);
+            content: counter(card-number, decimal-leading-zero);
+            font-size: 18rem;
+            font-weight: var(--font-weight-bold);
+            left: -0.5rem;
+            line-height: 1;
+            position: absolute;
+            top: -2.5rem;
+
+            @include media-breakpoint-down(md) {
+                font-size: 50vw;
+                left: var(--spacer-2);
+                top: -1.5rem;
+            }
+        }
+    }
 
     .card-bg {
         height: calc(100% - var(--card-corner-size));
@@ -71,6 +91,24 @@
         position: relative;
     }
 
+    .card-image {
+        flex: 1;
+        margin-block: var(--card-border-width);
+        margin-left: var(--card-border-width);
+        overflow: hidden;
+        position: relative;
+
+        img {
+            display: block;
+            height: 100%;
+            inset: 0;
+            object-fit: cover;
+            object-position: center;
+            position: absolute;
+            width: 100%;
+        }
+    }
+
     ////////////////////////
     //// Color variants ////
     ////////////////////////
@@ -109,18 +147,37 @@
         --card-title-color: var(--card-color);
         --card-text-color: var(--color-white);
 
+        // Highlight
+        --card-outline-color: color-mix(
+            in srgb,
+            var(--card-color) var(--highlight-opacity, 100%),
+            transparent
+        );
+
+        --card-outline-corner-color: color-mix(
+            in srgb,
+            var(--card-corner-color) var(--highlight-opacity, 100%),
+            transparent
+        );
+
+        --card-transition: var(--highlight-duration, 1s) ease;
+
+        .card-title,
+        .card-content,
+        .card-image {
+            opacity: var(--highlight-opacity, 100%);
+            transition: opacity var(--card-transition);
+        }
+
         .card-bg,
         .card-bg-corner {
-            border-color: var(--card-color);
+            border-color: var(--card-outline-color);
             border-style: solid;
+            transition: border-color var(--card-transition);
         }
 
         .card-bg {
-            border-width:
-                0
-                var(--card-border-width)
-                var(--card-border-width)
-                var(--card-border-width);
+            border-width: 0 var(--card-border-width) var(--card-border-width) var(--card-border-width);
 
             &::before {
                 backdrop-filter: blur(var(--card-glass-blur));
@@ -135,27 +192,21 @@
 
         .card-bg-corner {
             background-color: var(--card-glass-color);
-            border-width:
-                var(--card-border-width)
-                0
-                0
-                var(--card-border-width);
-
+            border-width: var(--card-border-width) 0 0 var(--card-border-width);
             left: calc(-1 * var(--card-border-width));
-            width: calc(
-                100% - var(--card-corner-size)
-                + var(--card-border-width) * 2
-            );
+            width: calc(100% - var(--card-corner-size) + var(--card-border-width) * 2);
 
-            .svgbox svg {
-                stroke: var(--card-color);
-                stroke-width: var(--card-border-width);
-                top: calc(-1 * var(--card-border-width));
+            .svgbox {
+                color: var(--card-outline-corner-color);
+                transition: color var(--card-transition);
+
+                svg {
+                    stroke: var(--card-outline-color);
+                    stroke-width: var(--card-border-width);
+                    top: calc(-1 * var(--card-border-width));
+                    transition: stroke var(--card-transition);
+                }
             }
-        }
-
-        .card-content {
-            padding: var(--spacer-5) var(--spacer-4) var(--spacer-3);
         }
     }
 }

@@ -10,6 +10,7 @@ header {
     background-color: transparent;
     padding: 0;
     transition: all 0.25s;
+    z-index: 1;
 
     &.is-scrolled {
         @include mixins.mobile-nav();

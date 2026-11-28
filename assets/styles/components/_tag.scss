@@ -1,0 +1,17 @@
+/////////////
+//// Tag ////
+/////////////
+
+.tag {
+    background-color: transparent;
+    border: 1px solid var(--color-gray-dark);
+    padding: 0.15rem var(--spacer-1);
+    transition: all var(--delay-button-transition);
+
+    &:hover,
+    &:active,
+    &:focus-within {
+        background-color: color-mix(in srgb, var(--color-black) 10%, transparent);
+        border-color: var(--color-gray-700);
+    }
+}

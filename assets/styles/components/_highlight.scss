@@ -1,13 +1,37 @@
+
 ///////////////////
 //// Highlight ////
 ///////////////////
 
-[data-section-highlight-target="item"] {
-    opacity: 0.3;
-    transition: opacity ease 1s;
+$outlined: '.card-corner--outlined';
+$fadeable: ':not(#{$outlined}, :has(#{$outlined}))';
+
+[data-section-highlight-target~="item"] {
+    --highlight-opacity: 30%;
+    --highlight-duration: 1s;
 
     &.active {
-        opacity: 1;
-        transition: opacity ease 0.25s;
+        --highlight-opacity: 100%;
+        --highlight-duration: 0.25s;
+    }
+
+    // Standard targets
+    &#{$fadeable},
+
+        // Direct children
+    &:has(#{$outlined}) > #{$fadeable},
+
+        // Nested children
+    :has(#{$outlined}) > #{$fadeable} {
+        opacity: var(--highlight-opacity);
+        transition: opacity var(--highlight-duration) ease;
+    }
+
+    // Accessibility
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        &.active {
+            --highlight-duration: 0s;
+        }
     }
 }
