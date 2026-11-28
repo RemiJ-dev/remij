@@ -1,12 +1,59 @@
-{% macro list(publications) %}
-    {% import 'articles/_macros.html.twig' as articleMacros %}
-    {% import 'tutorials/_macros.html.twig' as tutorialMacros %}
+{% macro show(publication) %}
+    {% set isTutorial = publication.type.value == 'tutorial' %}
+    {% set route = isTutorial ? 'tutorial_show' : 'article_show' %}
+    {% set buttonLabel = isTutorial ? 'Consulter ce tutoriel' : 'Consulter cet article' %}
+    {% set url = path(route, { slug: publication.slug }) %}
 
+    <article class="card-corner card-corner--outlined d-flex" data-section-highlight-target="item">
+        {{ include('fragments/_card-corner.html.twig') }}
+
+        <div class="row g-3">
+            {% if publication.image %}
+                <div class="col-4 col-lg-3 col-xl-2 d-none d-md-flex">
+                    <div class="card-image">
+                        <img src="{{ publication.image }}" alt="{{ publication.title }}"/>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="card-content-wrapper col">
+                <div class="card-title">
+                    <div class="d-flex justify-content-between">
+                        <h2>
+                            <a href="{{ url }}" class="fs-3 text-primary">
+                                {{ publication.title }}
+                            </a>
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <p>{{ publication.description }}</p>
+
+                    <a href="{{ url }}" class="btn btn-primary fs-6">
+                        {{ buttonLabel }}
+                    </a>
+
+                    <aside class="d-flex justify-content-between flex-wrap border-top gap-4 pt-3 mt-4 fs-6">
+                        <aside class="text-primary">
+                            {{ publication.lastModifiedOrCreated|format_date('long') }}
+                        </aside>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            {% for tag in publication.tags %}
+                                <a class="tag"
+                                   href="{{ path('publication_list_by_tag', { tag: tag }) }}">#{{ tag|lower }}</a>
+                            {% endfor %}
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </article>
+{% endmacro %}
+
+{% macro list(publications) %}
     {% for publication in publications %}
-        {% if 'tutorial' == publication.type.value %}
-            {{ tutorialMacros.show(publication) }}
-        {% else %}
-            {{ articleMacros.show(publication) }}
-        {% endif %}
+        {{ _self.show(publication) }}
     {% endfor %}
 {% endmacro %}

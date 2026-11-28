@@ -5,11 +5,15 @@
 {% block meta_title pageTitle ~ ' - ' ~ parent() %}
 
 {% block content %}
-    <h1>{{ pageTitle }}</h1>
+    <section class="section">
+        <h1><span>{{ pageTitle }}</span></h1>
+
+        {% block introduction %}{% endblock introduction %}
+    </section>
 
     {% block before_content %}{% endblock before_content %}
 
-    <main class="publications">
+    <section class="section d-flex flex-column gap-5">
         {{ list(publications) }}
-    </main>
+    </section>
 {% endblock %}

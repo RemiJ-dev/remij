@@ -1,17 +1,10 @@
+{% extends 'publications/list.html.twig' %}
+
 {% set pageTitle = pageTitle|default('tutorial.list.title'|trans) %}
+{% set publications = tutorials %}
 
-{% extends 'base.html.twig' %}
-
-{% from 'tutorials/_macros.html.twig' import list %}
-
-{% block meta_title pageTitle ~ ' - ' ~ parent() %}
-
-{% block content %}
-    <h1>{{ pageTitle }}</h1>
-
-    {% block before_content %}{% endblock before_content %}
-
-    <main class="tutorials">
-        {{ list(tutorials) }}
-    </main>
+{% block introduction %}
+    <p class="fs-4">
+        Texte de présentation des tutoriels.
+    </p>
 {% endblock %}
