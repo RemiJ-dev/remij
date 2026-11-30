@@ -31,7 +31,7 @@ final class InlineSvgExtension extends AbstractExtension
     public function inlineSvg(string $path): string
     {
         if ('svg' !== strtolower(pathinfo($path, PATHINFO_EXTENSION))) {
-            throw new RuntimeError(sprintf(
+            throw new RuntimeError(\sprintf(
                 'The "inline" filter only accepts SVG files. "%s" given.',
                 $path,
             ));
@@ -39,7 +39,7 @@ final class InlineSvgExtension extends AbstractExtension
 
         $assetsDir = realpath($this->assetsDir);
         $file = realpath(
-            $this->assetsDir.'/'.ltrim($path, '/')
+            $this->assetsDir . '/' . ltrim($path, '/')
         );
 
         if (
@@ -47,11 +47,11 @@ final class InlineSvgExtension extends AbstractExtension
             || false === $file
             || !str_starts_with(
                 $file,
-                $assetsDir.DIRECTORY_SEPARATOR
+                $assetsDir . DIRECTORY_SEPARATOR
             )
             || !is_file($file)
         ) {
-            throw new RuntimeError(sprintf(
+            throw new RuntimeError(\sprintf(
                 'Unable to find SVG asset "%s".',
                 $path,
             ));
@@ -60,7 +60,7 @@ final class InlineSvgExtension extends AbstractExtension
         $svg = file_get_contents($file);
 
         if (false === $svg) {
-            throw new RuntimeError(sprintf(
+            throw new RuntimeError(\sprintf(
                 'Unable to read SVG asset "%s".',
                 $path,
             ));

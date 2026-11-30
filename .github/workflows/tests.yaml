@@ -50,7 +50,6 @@ jobs:
       - name: 'Install dependencies'
         id: deps
         run: |
-          # npm before composer: composer's auto-scripts run sass:build, which resolves Bootstrap from node_modules/
           echo "::group::npm install"
             npm install --color=always --no-progress --no-audit
           echo "::endgroup::"
@@ -62,10 +61,6 @@ jobs:
           # echo "::group::install phpunit"
           #   vendor/bin/simple-phpunit install
           # echo "::endgroup::"
-
-          echo "::group::importmap install"
-            php bin/console importmap:install --ansi
-          echo "::endgroup::"
 
       - name: 'Warmup'
         run: |
@@ -87,8 +82,8 @@ jobs:
 
       - name: 'Check build static'
         run: |
-          bin/console sass:build --ansi
-          bin/console asset-map:compile --ansi
+          npx vite build
+          bin/console cache:clear --ansi
           bin/console stenope:build --no-interaction -vvv --ansi
         env:
           APP_ENV: prod

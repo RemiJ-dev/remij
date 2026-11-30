@@ -16,8 +16,6 @@ config:
   shared_dirs:
     - var/log
     - var/share
-    - var/sass
-    - var/dart-sass
     - public/images
     - public/resized
     - public/.well-known
@@ -26,8 +24,6 @@ config:
     - var/log
     - var/share
     - var/cache
-    - var/sass
-    - var/dart-sass
     - public/images
     - public/resized
     - public/.well-known

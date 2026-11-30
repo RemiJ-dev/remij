@@ -28,13 +28,13 @@
 
         &::before {
             left: calc(100% - 0.5px);
-            mask-image: url('../images/layout/link-part-1.svg');
+            mask-image: url('../../images/layout/link-part-1.svg');
             top: 0;
         }
 
         &::after {
             left: calc(100% - 0.2em);
-            mask-image: url('../images/layout/link-part-2.svg');
+            mask-image: url('../../images/layout/link-part-2.svg');
             top: 0.2em;
             transform: scale(0.8);
             transition: all var(--delay-button-transition) ease;

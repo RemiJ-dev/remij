@@ -8,6 +8,8 @@ layout:
             light: "Clair"
             dark: "Sombre"
             auto: "Auto"
+    footer:
+        copyright: © Remij.dev {date}. Tous droits réservés.
     flashes:
         close: "Fermer"
 
@@ -64,6 +66,7 @@ contact:
         email: "Email"
         subject: "Sujet"
         message: "Message"
+        help: "Au moins 10 caractères"
         captcha: "Quel mois de l'année sommes-nous ?"
         submit: "Envoyer"
     email:

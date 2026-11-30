@@ -3,9 +3,6 @@ import globals from 'globals';
 
 export default [
     {
-        ignores: ['assets/vendor/**'],
-    },
-    {
         files: ['assets/**/*.js'],
         ...js.configs.recommended,
         languageOptions: {

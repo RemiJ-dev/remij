@@ -16,15 +16,23 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@fortawesome/fontawesome-pro": "^7.3.1",
+    "@hotwired/stimulus": "^3.0.0",
+    "@hotwired/turbo": "^7.1.0 || ^8.0",
     "@marp-team/marp-cli": "^4.5.1",
     "@popperjs/core": "^2.11.8",
+    "@symfony/reprise": "^1.5.0",
+    "@symfony/ux-turbo": "file:vendor/symfony/ux-turbo/assets",
     "bootstrap": "^5.3.8",
     "concurrently": "^10.0.5",
     "core-js": "^3.50.0",
     "eslint": "^10.8.1",
-    "globals": "^17.11.0"
+    "globals": "^17.11.0",
+    "sass": "^1.108.2",
+    "vite": "^8.4.0"
   },
   "scripts": {
+    "dev": "vite",
+    "build:assets": "vite build",
     "build": "npx marp"
   },
   "marp": {

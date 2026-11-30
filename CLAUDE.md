@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is **RémiJ** — a personal blog and static website built with [Stenope](https://stenopephp.github.io/Stenope/) (a Symfony-based static site generator). The site is a French-language PHP/Symfony developer blog. Content is written in Markdown and compiled into a static site.
 
-**Stack:** PHP 8.5, Symfony 8.0, Stenope (fork RemiJ-dev/Stenope, branche `update-to-sf-80-php-85`), Symfony AssetMapper, Sass, Turbo/Stimulus. Dev environment runs in **Docker: nginx + PHP-FPM (Alpine)** (see [Docker development environment](#docker-development-environment)).
+**Stack:** PHP 8.5, Symfony 8.2, Stenope (fork RemiJ-dev/Stenope, branche `update-to-sf-80-php-85`), **Vite + [Symfony Reprise](https://github.com/symfony/reprise)** (`symfony/reprise` + `@symfony/reprise`), Sass, Turbo/Stimulus. Dev environment runs in **Docker: nginx + PHP-FPM (Alpine)** (see [Docker development environment](#docker-development-environment)).
 
 ## Commands
 
@@ -16,7 +16,7 @@ Naming follows the Wid project's Makefile: `/`-namespaced targets (`npm/install`
 
 ### Setup & everyday
 ```shell
-make setup            # From scratch (destroys containers AND volumes): build, start, npm/install, vendor
+make setup            # From scratch (destroys containers AND volumes): build, start, npm/install, vendor, assets/build
 make update           # Every day (after a pull / branch switch): same without destroying anything, idempotent
 make certs            # Once: trusted HTTPS certificate for localhost (needs mkcert on the host)
 make perms            # Once: give back to you files left owned by root (containers used to run as root)
@@ -34,8 +34,8 @@ make node             # Shell in a throwaway node container
 
 ### Development
 ```shell
-make assets/watch     # Watch & compile Sass (bin/console sass:build --watch, php container)
-make assets/install   # importmap:install
+make assets/build     # Build the front assets with Vite into public/build/ (assets container)
+make assets/watch     # Vite dev server + HMR on http://localhost:5173 — once stopped, run make assets/build
 make slides/start     # Marp slides watch server (http://localhost:8080)
 make sf c="…"         # Symfony console — make cc: cache:clear
 make composer c="…"   # Composer — make vendor: composer install
@@ -49,7 +49,7 @@ make site/assets             # Compile assets for production
 make site/content            # Build static site (APP_ENV=prod, clears resized images)
 make site/content-fast       # Same, keeps resized images
 make slides/build            # Copy slide images, then compile Marp slides
-make site/clear              # Remove build/ and public/assets/ — site/clear-images: public/resized/ (Glide cache)
+make site/clear              # Remove build/ and public/build/ — site/clear-images: public/resized/ (Glide cache)
 ```
 
 ### Quality
@@ -69,7 +69,7 @@ The dev environment is fully containerized via Docker Compose — no host PHP, N
 **`compose.yaml` / `compose.override.yaml` services:**
 - **`php`** — `app_php` Dockerfile stage (`php:8.5-fpm-alpine`); project bind-mounted at `/srv`; PHP-FPM listens on a unix socket shared with nginx through the `php-socket` volume. Also mounts `~/.ssh` and the SSH agent socket (for `deploy/prod`) and a `composercache` volume. All PHP CLI commands run here.
 - **`nginx`** — `app_nginx` stage (`nginx:1-alpine`); serves `public/` (read-only mount) and passes `index.php` to PHP-FPM. Port 80 redirects (302) to 443. Site on **https://localhost**.
-- **`assets`** — `node:24-alpine`, profile `node` (never started by `up`): used by `make` through `docker compose run --rm assets` for npm/npx (install, ESLint, Marp build).
+- **`assets`** — `node:24-alpine`, profile `node` (never started by `up`): used by `make` through `docker compose run --rm assets` for npm/npx (install, Vite build, ESLint, Marp build). `make assets/watch` runs the Vite dev server in it with `--service-ports` (port **5173** published).
 - **`slides`** — `marpteam/marp-cli`; Marp watch server on **http://localhost:8080** (`make slides/start`).
 - **`mailpit`** — catches the mails sent in dev: **http://localhost:8025**.
 
@@ -80,14 +80,14 @@ The dev environment is fully containerized via Docker Compose — no host PHP, N
 **`.env.docker.local`** (gitignored by `/.env.*.local`, optional — `required: false`) is loaded with `env_file` into `php`, `assets` and `slides`. It holds `FONTAWESOME_PACKAGE_TOKEN`, used by `.npmrc` to install Font Awesome Pro from its private registry.
 
 **`Dockerfile`** (multi-stage):
-- **`app_php`** — extensions (intl, zip, apcu, opcache, gd, imagick, exif, ftp, curl), git/make/openssh, Composer, **Dart Sass** (musl build in `/opt/dart-sass`, on the `PATH`), the **`node` binary** (copied from `node:24-alpine`, + `libstdc++`), `docker/php/` config (`conf.d/app.ini`, `php-fpm.d/zz-docker.conf`, `entrypoint.sh`), then the `app` user.
+- **`app_php`** — extensions (intl, zip, apcu, opcache, gd, imagick, exif, ftp, curl), git/make/openssh, Composer, the **`node` binary** (copied from `node:24-alpine`, + `libstdc++`), `docker/php/` config (`conf.d/app.ini`, `php-fpm.d/zz-docker.conf`, `entrypoint.sh`), then the `app` user.
 - **`app_nginx`** — `docker/nginx/` config (`nginx.conf`, `gzip.conf`, `templates/default.conf.template` rendered by envsubst at startup) + `openssl` for the self-signed fallback.
 
 **Why `node` in the php image:** Stenope's Prism highlighter (`vendor/stenope/stenope/src/Highlighter/Prism.php`) spawns `node` from PHP. Without it, any page with a code block hangs 60 s then returns a 500 (`ProcessTimedOutException`), and `stenope:build` fails the same way. npm itself lives in the `assets` service.
 
-**Why Dart Sass in the php image:** `symfonycasts/sass-bundle` (`search_for_binary`, default `true`) uses a `sass` found on the `PATH` before its own download in `var/dart-sass/`. That download path is fixed (`var/dart-sass/sass`) whatever the libc, and `var/` is bind-mounted: a glibc build left there (by the host or an older Debian image) does not run on Alpine (`dart: not found`). With `sass` on the `PATH`, `var/dart-sass/` is never used. Version: `DART_SASS_VERSION` build arg.
+**Never `"type": "module"` in `package.json`:** Node would then load Stenope's CommonJS `vendor/stenope/stenope/dist/bin/prism.js` as ESM, it crashes, and PHP waits the 60 s timeout (same symptom as a missing `node`). That is why the Vite config is `vite.config.mjs`.
 
-**Order `npm/install` → `vendor`:** Composer's `auto-scripts` run `sass:build`, which resolves Bootstrap from `node_modules/` (`load_path` in `symfonycasts_sass.yaml`) — same constraint in `install@dist` and `tests.yaml`.
+**Vite dev server vs build:** the Reprise plugin writes `public/build/entrypoints.json` in both modes. The dev server version points the tags at `http://localhost:5173` and is **not restored when the server stops** → after `make assets/watch`, run `make assets/build` (or the pages load no CSS/JS). `setup`/`update` end with `assets/build`. The https page loading `http://localhost:5173` is fine: `localhost` is a trustworthy origin, no mixed-content blocking.
 
 **No auto-reload:** PHP-FPM boots a fresh kernel per request, so edited `content/**/*.md` or templates show up on a manual reload (no Stenope in-memory cache surviving between requests). Nothing pushes changes to the browser.
 
@@ -105,7 +105,7 @@ Use `make phpcs` / `make eslint` to fix code style. Never use `bin/phpunit` dire
 
 Two workflows under `.github/workflows/`, both running **without Docker**. GitHub runners ship the `docker` binary, so the Docker-aware Makefile would otherwise route through `docker compose exec php`; every `make` call in CI therefore passes **`HAS_DOCKER=`**, which empties `PHP_CONT` and `NODE_CONT` at once and forces the direct, non-container path. **When editing or adding a `make` step in a workflow, always append `HAS_DOCKER=`** — forgetting it makes the step try to exec into a non-existent container.
 
-**`tests.yaml` (« Tests »)** — on push to `main`, pull requests, and manual dispatch. Sets up PHP 8.5 + Node 24 via `shivammathur/setup-php` and `actions/setup-node` (no Docker), installs deps, then runs the checks through the Makefile (`make phpcs-check phpstan lint eslint-check check_composer HAS_DOCKER=`, `make phpunit HAS_DOCKER=`) plus a production static-build smoke check (`sass:build` + `asset-map:compile` + `stenope:build`).
+**`tests.yaml` (« Tests »)** — on push to `main`, pull requests, and manual dispatch. Sets up PHP 8.5 + Node 24 via `shivammathur/setup-php` and `actions/setup-node` (no Docker), installs deps, then runs the checks through the Makefile (`make phpcs-check phpstan lint eslint-check check_composer HAS_DOCKER=`, `make phpunit HAS_DOCKER=`) plus a production static-build smoke check (`npx vite build` + `cache:clear` + `stenope:build`).
 
 **`deploy.yaml` (« Deploy to server »)** — server deployment via Deployer, **gated on Tests**:
 - Triggered by `workflow_run` when the **Tests** workflow completes on `main`; the job's `if` proceeds only when `github.event.workflow_run.conclusion == 'success'`. `workflow_dispatch` allows a manual deploy that bypasses the gate. Note: `workflow_run` only fires from the workflow file on the **default branch** — it won't trigger from a feature branch, so the gate is testable only once merged to `main`.
@@ -346,11 +346,13 @@ Un fichier par action, organisé en sous-dossiers. Chaque action est une `readon
 
 ### Assets (`assets/`)
 
-- `app.js` — main JS entry point with Stimulus/Turbo via `bootstrap.js`.
+- `app.js` — the single Vite entry (`app`): starts Stimulus (`stimulus_bootstrap.js`), Bootstrap JS, and imports the styles (`styles/app.scss` + Font Awesome Pro CSS from `node_modules`). Vite extracts them to one CSS file in the build.
+- `stimulus_bootstrap.js` — `startStimulusApp()` from `@symfony/reprise/stimulus`: registers `controllers.json` (Symfony UX, e.g. Turbo, resolved from `node_modules` — `@symfony/ux-turbo` is `file:vendor/symfony/ux-turbo/assets`, synced by Flex) and every `assets/controllers/*_controller.js` (`/* stimulusFetch: 'lazy' */` for lazy ones).
 - `assets/styles/app.scss` — main Sass entry point.
 - `assets/styles/prism.scss` — syntax highlighting styles.
 - `assets/controllers/` — Stimulus controllers.
-- Managed via Symfony AssetMapper + sass-bundle (no webpack/vite). The `sass` binary (Dart Sass, musl build) is installed in the php image and found on the `PATH` via the bundle's `search_for_binary` — see « Why Dart Sass in the php image » in [Docker development environment](#docker-development-environment).
+- `assets/images/` — copied by the Reprise plugin (`copy` option) to `public/build/images/` with a content hash, and keyed in `public/build/manifest.json` **without** prefix (`manifestKeyPrefix: ''`): `asset('images/logo/x.svg')` in Twig and `images/…` in the Markdown content resolve to `/build/images/logo/x.<hash>.svg` through `asset.json_manifest_path` (`config/packages/reprise.yaml`). Files of `public/` (favicons…) are not in the manifest and are returned unchanged.
+- **Vite + Symfony Reprise** (`vite.config.mjs`, `config/packages/reprise.yaml`): Twig renders the tags with `reprise_entry_link_tags('app')` / `reprise_entry_script_tags('app')` from `public/build/entrypoints.json`. `strict_mode` stays `true` in prod (a missing build fails `stenope:build`), `cache: true` in prod (assets must be built **before** the prod `cache:clear`, see `build@dist`). In **test**, `strict_mode: false` and no manifest: the test suite never needs a front build.
 
 ### Site Configuration (`config/site.yaml`)
 

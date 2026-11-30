@@ -17,12 +17,6 @@
 /.php-cs-fixer.php
 /.php-cs-fixer.cache
 ###< friendsofphp/php-cs-fixer ###
-
-###> symfony/asset-mapper ###
-/public/assets/
-/assets/vendor/
-###< symfony/asset-mapper ###
-
 ###> phpstan/phpstan ###
 phpstan.neon
 ###< phpstan/phpstan ###
@@ -36,10 +30,11 @@ phpstan.neon
 /slides/
 .idea
 /node_modules/
-
-###> symfonycasts/sass-bundle ###
-###< symfonycasts/sass-bundle ###
-
 ###> docker ###
 /docker/nginx/certs/*.pem
 ###< docker ###
+
+###> symfony/reprise ###
+/node_modules/
+/public/build/
+###< symfony/reprise ###

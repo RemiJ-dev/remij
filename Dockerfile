@@ -31,21 +31,6 @@ RUN set -eux; \
 		curl \
 	;
 
-# Dart Sass (musl build), found on the PATH by symfonycasts/sass-bundle (search_for_binary):
-# the bundle then never uses var/dart-sass/, which may hold a glibc build downloaded from elsewhere
-ARG DART_SASS_VERSION=1.105.1
-ARG TARGETARCH
-RUN set -eux; \
-	case "${TARGETARCH:-amd64}" in \
-		amd64) arch=x64 ;; \
-		arm64) arch=arm64 ;; \
-		*) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
-	esac; \
-	wget -qO- "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-${arch}-musl.tar.gz" \
-		| tar -xz -C /opt; \
-	/opt/dart-sass/sass --version
-ENV PATH="/opt/dart-sass:${PATH}"
-
 # Node binary only (npm runs in the "assets" service): Stenope's Prism highlighter runs `node` from PHP
 RUN apk add --no-cache libstdc++
 COPY --from=node:24-alpine /usr/local/bin/node /usr/local/bin/node

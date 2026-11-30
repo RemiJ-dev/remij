@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.json
+# See https://github.com/symfony/reprise/blob/main/doc/index.rst#configuration
+# Defaults kept: output_path %kernel.project_dir%/public/build, strict_mode true, preload true.
+#reprise:
+
+# asset() resolves the files copied by the Vite plugin (`copy` option in vite.config.js) through manifest.json:
+# asset('images/logo/logo_inline.svg') → /build/images/logo/logo_inline-<hash>.svg. Paths missing from
+# the manifest (favicon, files of public/) are returned unchanged.
+asset:
+    json_manifest_path: '%kernel.project_dir%/public/build/manifest.json'
+
+when@prod:
+    reprise:
+        # strict_mode stays true: a missing entrypoints.json must fail stenope:build (and the deployment),
+        # not publish an unstyled static site. Assets are always built before the cache warmup (see Makefile).
+        # Cache the entrypoints.json (rebuild Symfony's cache when entrypoints.json changes)
+        cache: true
+
+# Tests do not depend on a front build: no tags rendered, asset() paths returned unchanged
+when@test:
+    reprise:
+        strict_mode: false
+    asset:
+        json_manifest_path: ~

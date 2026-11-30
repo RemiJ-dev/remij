@@ -51,6 +51,8 @@ services:
       HOME: /tmp
     ports:
       - "8000:8080"
+      # Vite dev server (make assets/watch), published only with `run --service-ports`
+      - "5173:5173"
 
 ###> symfony/mailer ###
   mailpit:

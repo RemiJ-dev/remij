@@ -12,9 +12,11 @@ export GID := $(shell id -g)
 ifdef HAS_DOCKER
 	PHP_CONT = $(DOCKER_COMP) exec php
 	NODE_CONT = $(DOCKER_COMP) run --rm assets
+	NODE_SERVE = $(DOCKER_COMP) run --rm --service-ports assets
 else
 	PHP_CONT =
 	NODE_CONT =
+	NODE_SERVE =
 endif
 
 # Executables
@@ -30,7 +32,7 @@ NPX      = $(NODE_CONT) npx
 ##     If the project is already installed, it will be entirely destroy and rebuild from scratch
 ##
 setup: ## Setup all the project for dev: docker hub, node_modules, vendor, assets
-setup: downv build start/daemon certs npm/install vendor
+setup: downv build start/daemon certs npm/install vendor assets/build
 .PHONY: setup
 
 ##
@@ -38,7 +40,7 @@ setup: downv build start/daemon certs npm/install vendor
 ##     This is the every day command to update the project installation on current sources (after pull or branch switch for ex.)
 ##
 update: ## Same as setup but without destroying things that exist, idem potent
-update: build start/daemon npm/install vendor
+update: build start/daemon npm/install vendor assets/build
 .PHONY: update
 
 # tasks used by Deployer on the server, see ./deploy.yaml
@@ -46,13 +48,12 @@ install@dist:
 	npm install
 	composer install
 	composer dump-env prod
-	php bin/console importmap:install
 .PHONY: install@dist
 
+# Assets first: the prod cache warmup reads public/build/entrypoints.json (reprise.cache)
 build@dist:
+	npx vite build
 	php bin/console cache:clear --env=prod
-	rm -rf public/assets
-	php bin/console asset-map:compile --env=prod
 	rm -rf public/resized
 	rm -rf build
 	php bin/console stenope:build --env=prod
@@ -134,7 +135,7 @@ composer: ## Run composer, pass the parameter "c=" to run a given command, examp
 	@$(COMPOSER) $(c)
 .PHONY: composer
 
-vendor: ## Install vendors according to the current composer.lock file for a dev environment (needs node_modules: auto-scripts run sass:build)
+vendor: ## Install vendors according to the current composer.lock file for a dev environment
 vendor: c=install --prefer-dist --no-interaction
 vendor: composer
 .PHONY: vendor
@@ -167,16 +168,16 @@ npm/install: ## npm install
 	$(NPM) install --no-audit
 .PHONY: npm/install
 
-assets/install: ## Download the importmap vendor assets
-	$(SYMFONY) importmap:install
-.PHONY: assets/install
+assets/build: ## Build the front assets with Vite (public/build/)
+	$(NPX) vite build
+.PHONY: assets/build
 
-assets/watch: ## Watch and build Sass files for dev
-	$(SYMFONY) sass:build --watch
+assets/watch: ## Vite dev server with HMR (http://localhost:5173). Once stopped, run make assets/build
+	$(NODE_SERVE) npx vite
 .PHONY: assets/watch
 
-assets/clear: ## Remove the compiled assets (public/assets/)
-	rm -rf public/assets
+assets/clear: ## Remove the compiled assets (public/build/)
+	rm -rf public/build
 .PHONY: assets/clear
 
 slides/start: ## Start the Marp slides watch server (http://localhost:8080)
@@ -197,8 +198,8 @@ site/build: site/assets site/content slides/build
 .PHONY: site/build
 
 site/assets: ## Build assets for prod
+	$(NPX) vite build
 	$(SYMFONY) cache:clear --env=prod
-	$(SYMFONY) asset-map:compile --env=prod
 	cp -r assets/images/ build/
 .PHONY: site/assets
 

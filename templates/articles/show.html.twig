@@ -8,16 +8,15 @@
 {% block content %}
     <section class="section">
         <h1><span>{{ article.title }}</span></h1>
+        <small class="text-body-secondary">{{ 'article.show.published_at'|trans({'date': article.publishedAt|format_date('long')}) }}</small>
     </section>
-    <section class="section">
-        {% if article.image %}
+    {% if article.image %}
+        <section class="section">
             <div class="banner">
                 <img src="{{ article.image }}" alt="{{ article.title }}" />
             </div>
-        {% endif %}
-
-        <small class="text-body-secondary">{{ 'article.show.published_at'|trans({'date': article.publishedAt|format_date('long')}) }}</small>
-    </section>
+        </section>
+    {% endif %}
     <section class="section">
         <header>
             {{ include('articles/_toc.html.twig', {

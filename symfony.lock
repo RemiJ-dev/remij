@@ -132,21 +132,6 @@
     "symfony/asset": {
         "version": "v5.1.3"
     },
-    "symfony/asset-mapper": {
-        "version": "8.1",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "6.4",
-            "ref": "c01c47af2ec66a74ec046eccb919cfe27d3464ec"
-        },
-        "files": [
-            "assets/app.js",
-            "assets/styles/app.css",
-            "config/packages/asset_mapper.yaml",
-            "importmap.php"
-        ]
-    },
     "symfony/browser-kit": {
         "version": "v5.1.3"
     },
@@ -369,6 +354,20 @@
             "config/packages/property_info.yaml"
         ]
     },
+    "symfony/reprise": {
+        "version": "1.5",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "1.2",
+            "ref": "e349defb37b222ea1f494e358d25cce93adc7403"
+        },
+        "files": [
+            "assets/app.js",
+            "assets/styles/app.css",
+            "config/packages/reprise.yaml"
+        ]
+    },
     "symfony/routing": {
         "version": "8.1",
         "recipe": {
@@ -384,6 +383,18 @@
     },
     "symfony/runtime": {
         "version": "v5.3.0"
+    },
+    "symfony/security-csrf": {
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "939ab3e95126f02c1d7a481abf72c40f810ea1cb"
+        },
+        "files": [
+            "config/packages/csrf_protection.yaml"
+        ]
     },
     "symfony/serializer": {
         "version": "v5.1.3"
@@ -492,19 +503,6 @@
     },
     "symfony/yaml": {
         "version": "v5.1.3"
-    },
-    "symfonycasts/sass-bundle": {
-        "version": "0.10",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "0.5",
-            "ref": "4812be2fc05dad51e05837779e9175321fb68d9f"
-        },
-        "files": [
-            "config/packages/symfonycasts_sass.yaml",
-            "assets/styles/app.scss"
-        ]
     },
     "twig/extra-bundle": {
         "version": "v3.24.0"

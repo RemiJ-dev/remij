@@ -14,16 +14,11 @@
         {% endblock %}
 
         {% block javascripts %}
-            {{ importmap('app') }}
+            {{ reprise_entry_script_tags('app') }}
         {% endblock %}
 
         {% block stylesheets %}
-            <link rel="stylesheet" href="{{ asset('styles/app.scss') }}">
-
-            <link rel="stylesheet" href="{{ asset('fontawesome/css/fontawesome.css') }}">
-            <link rel="stylesheet" href="{{ asset('fontawesome/css/sharp-solid.css') }}">
-            <link rel="stylesheet" href="{{ asset('fontawesome/css/sharp-light.css') }}">
-            <link rel="stylesheet" href="{{ asset('fontawesome/css/sharp-regular.css') }}">
+            {{ reprise_entry_link_tags('app') }}
         {% endblock %}
 
         <link rel="icon" type="image/png" href="{{ asset('favicon-96x96.png') }}" sizes="96x96" />

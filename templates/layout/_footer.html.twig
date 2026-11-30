@@ -16,7 +16,7 @@
                     </li>
                 {% endfor %}
             </ul>
-            <span class="text-primary mx-auto mx-md-0 fs-7">© Remij.dev 2026. Tous droits réservés.</span>
+            <span class="text-primary mx-auto mx-md-0 fs-7">{{ 'layout.footer.copyright'|trans({'date': 'now'|date('Y')}) }}</span>
         </div>
     </nav>
 </footer>
