@@ -49,7 +49,7 @@ export default class extends Controller {
         const viewportHeight = this.element.clientHeight
 
         const zoneTop = viewportTop + viewportHeight * 0.4
-        const zoneBottom = viewportTop + viewportHeight * 0.6
+        const zoneBottom = viewportTop + viewportHeight * 0.7
 
         const canHover = window.matchMedia('(hover: hover)').matches
 

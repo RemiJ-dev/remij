@@ -12,7 +12,7 @@
             <small class="text-body-secondary">{{ 'tutorial.chapter.published_at'|trans({'date': chapter.publishedAt|format_date('long')}) }}</small>
         </header>
 
-        {% include 'articles/_toc.html.twig' with { toc: chapter.tableOfContent } only %}
+        {{ include('articles/_toc.html.twig', { toc: chapter.tableOfContent }, with_context = true) }}
 
         <article>
             {{ chapter.content|raw }}

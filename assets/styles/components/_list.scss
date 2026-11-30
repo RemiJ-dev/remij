@@ -10,7 +10,8 @@
         margin-bottom: var(--spacer-4);
     }
 
-    ul {
+    ul,
+    ol {
         border-left: 0.1rem solid var(--color-primary);
         list-style: none;
         margin: 0 0 0 0.2rem;
@@ -27,7 +28,8 @@
     gap: var(--spacer-3);
     padding-left: 0;
 
-    li {
+    li,
+    ol {
         display: inline-flex;
         gap: var(--spacer-2);
 
