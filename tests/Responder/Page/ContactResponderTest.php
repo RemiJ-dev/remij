@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Responder\Page;
 
-use App\Domain\Page\Model\Page;
 use App\Infrastructure\Form\Handler\ContactFormHandler;
 use App\Infrastructure\Form\Result\ContactFormResult;
 use App\Responder\Page\ContactResponder;
@@ -27,7 +26,6 @@ class ContactResponderTest extends TestCase
             ++$renderCalled;
             $response ??= new Response();
             self::assertSame('pages/contact.html.twig', $template);
-            self::assertArrayHasKey('page', $parameters);
             self::assertArrayHasKey('form', $parameters);
             self::assertSame(Response::HTTP_OK, $response->getStatusCode());
 
@@ -42,7 +40,7 @@ class ContactResponderTest extends TestCase
             $this->formHandler(sent: false, success: false),
         );
 
-        $response = $responder($this->page(), new Request());
+        $response = $responder(new Request());
 
         self::assertSame(1, $renderCalled);
         self::assertSame(Response::HTTP_OK, $response->getStatusCode());
@@ -76,7 +74,7 @@ class ContactResponderTest extends TestCase
             $this->formHandler(sent: true, success: true),
         );
 
-        $response = $responder($this->page(), new Request());
+        $response = $responder(new Request());
 
         self::assertInstanceOf(RedirectResponse::class, $response);
         self::assertSame('page_contact', $redirectedTo);
@@ -102,15 +100,10 @@ class ContactResponderTest extends TestCase
             $this->formHandler(sent: true, success: false),
         );
 
-        $response = $responder($this->page(), new Request());
+        $response = $responder(new Request());
 
         self::assertSame(Response::HTTP_UNPROCESSABLE_ENTITY, $capturedStatus);
         self::assertSame(Response::HTTP_UNPROCESSABLE_ENTITY, $response->getStatusCode());
-    }
-
-    private function page(): Page
-    {
-        return new Page(slug: 'contact', title: 'Contact', content: '', publishedAt: new \DateTimeImmutable());
     }
 
     private function formHandler(bool $sent, bool $success): ContactFormHandler

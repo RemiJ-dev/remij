@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Responder\Page;
 
-use App\Domain\Page\Model\Page;
 use App\Infrastructure\Form\Handler\ContactFormHandler;
 use App\Responder\AbstractTwigResponder;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
@@ -35,7 +34,7 @@ class ContactResponder extends AbstractTwigResponder
      * @throws LoaderError
      * @throws TransportExceptionInterface
      */
-    public function __invoke(Page $page, Request $request): Response
+    public function __invoke(Request $request): Response
     {
         $status = Response::HTTP_OK;
         $result = $this->formHandler->handle($request);
@@ -51,7 +50,6 @@ class ContactResponder extends AbstractTwigResponder
         }
 
         return $this->render('pages/contact.html.twig', [
-            'page' => $page,
             'form' => $result->form->createView(),
         ], $status);
     }

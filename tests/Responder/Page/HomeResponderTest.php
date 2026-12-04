@@ -27,12 +27,12 @@ class HomeResponderTest extends TestCase
         $render = function (string $template, array $parameters) use (&$renderCalled): Response {
             ++$renderCalled;
             self::assertSame('pages/home.html.twig', $template);
-            self::assertSame(['sections' => []], $parameters);
+            self::assertSame([], $parameters);
 
             return new Response('<html>home</html>');
         };
 
-        $response = new HomeResponder(static fn () => null, static fn (): RedirectResponse => new RedirectResponse('/'), $render)([]);
+        $response = new HomeResponder(static fn () => null, static fn (): RedirectResponse => new RedirectResponse('/'), $render)();
 
         self::assertSame(1, $renderCalled);
         self::assertInstanceOf(Response::class, $response);

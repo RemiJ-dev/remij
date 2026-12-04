@@ -57,7 +57,6 @@ build@dist:
 	rm -rf public/resized
 	rm -rf build
 	php bin/console stenope:build --env=prod
-	npm run build
 	cp -r assets/images/ build/
 .PHONY: build@dist
 
@@ -180,21 +179,11 @@ assets/clear: ## Remove the compiled assets (public/build/)
 	rm -rf public/build
 .PHONY: assets/clear
 
-slides/start: ## Start the Marp slides watch server (http://localhost:8080)
-	$(DOCKER_COMP) up slides
-.PHONY: slides/start
-
-slides/build: ## Build Marp slides with their images
-	mkdir -p ./slides/images
-	cp -r ./assets/images/slides/* ./slides/images/
-	$(NPM) run build
-.PHONY: slides/build
-
 ##
 ## —— 📰 Static site ——————————————————————————————————————————————————————
 ##
-site/build: ## Full production build: assets + content + slides
-site/build: site/assets site/content slides/build
+site/build: ## Full production build: assets + content
+site/build: site/assets site/content
 .PHONY: site/build
 
 site/assets: ## Build assets for prod

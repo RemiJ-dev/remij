@@ -27,7 +27,6 @@ phpstan.neon
 ###< phpunit/phpunit ###
 
 /build/
-/slides/
 .idea
 /node_modules/
 ###> docker ###

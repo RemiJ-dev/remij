@@ -46,7 +46,6 @@ make certs          # Une fois : certificat HTTPS localhost via mkcert
 make update         # Après un pull ou un changement de branche : rebuild + start + npm/install + vendor
 make start/daemon   # Démarre la stack en arrière-plan (make start : au premier plan, avec les logs)
 make assets/watch   # Watcher Sass (second terminal)
-make slides/start   # Serveur Marp slides
 make logs s=php     # Suivre les logs (tous les services sans s=)
 make stop           # Arrête la stack
 ```
@@ -55,11 +54,10 @@ make stop           # Arrête la stack
 
 ### Accès aux services
 
-| Service     | URL                    |
-|-------------|------------------------|
-| Site        | https://localhost      |
-| Mailpit     | http://localhost:8025  |
-| Slides Marp | http://localhost:8080  |
+| Service | URL                   |
+|---------|-----------------------|
+| Site    | https://localhost     |
+| Mailpit | http://localhost:8025 |
 
 ### Commandes utiles
 
@@ -95,11 +93,10 @@ make check_php_dependencies   # composer audit
 ## Build
 
 ```shell
-make site/build          # Build complet : assets + contenu + slides
+make site/build          # Build complet : assets + contenu
 make site/assets         # Compile les assets (production)
 make site/content        # Génère le site statique (recalcule les images redimensionnées)
 make site/content-fast   # Idem, en gardant les images redimensionnées
-make slides/build        # Compile les slides Marp
 make site/clear          # Supprime build/ et public/assets/
 make site/clear-images   # Supprime public/resized/ (cache Glide)
 ```

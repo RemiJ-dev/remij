@@ -9,12 +9,12 @@ twig:
                 - { path: 'page_home', label: 'Accueil' }
                 - { path: 'article_list', label: 'Articles', children: ['article_show'] }
                 - { path: 'tutorial_list', label: 'Tutoriels', children: ['tutorial_show', 'tutorial_chapter'] }
-                - { path: 'page_content', params: { slug: 'contact' }, label: 'Me contacter', children: ['page_contact']  }
+                - { path: 'page_contact', label: 'Me contacter', children: ['page_contact']  }
 
             footer:
                 - { path: 'page_content', params: { slug: 'outils-et-partenaires' }, label: 'Outils et partenaires' }
                 - { path: 'page_content', params: { slug: 'mentions-legales' }, label: 'Mentions légales' }
-                - { path: 'page_content', params: { slug: 'contact' }, label: 'Me contacter' }
+                - { path: 'page_contact', label: 'Me contacter' }
                 - { path: 'rss', label: 'Flux RSS' }
                 - { url: 'https://connect.symfony.com/profile/remij-dev', label: 'Symfony' }
                 - { url: 'https://github.com/Dreeckan', label: 'GitHub' }

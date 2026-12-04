@@ -36,7 +36,6 @@ make node             # Shell in a throwaway node container
 ```shell
 make assets/build     # Build the front assets with Vite into public/build/ (assets container)
 make assets/watch     # Vite dev server + HMR on http://localhost:5173 — once stopped, run make assets/build
-make slides/start     # Marp slides watch server (http://localhost:8080)
 make sf c="…"         # Symfony console — make cc: cache:clear
 make composer c="…"   # Composer — make vendor: composer install
 make npm c="…"        # npm (assets container) — make npm/install: npm install
@@ -44,11 +43,10 @@ make npm c="…"        # npm (assets container) — make npm/install: npm insta
 
 ### Build (static site)
 ```shell
-make site/build              # Full production build: assets + content + slides
+make site/build              # Full production build: assets + content
 make site/assets             # Compile assets for production
 make site/content            # Build static site (APP_ENV=prod, clears resized images)
 make site/content-fast       # Same, keeps resized images
-make slides/build            # Copy slide images, then compile Marp slides
 make site/clear              # Remove build/ and public/build/ — site/clear-images: public/resized/ (Glide cache)
 ```
 
@@ -66,18 +64,17 @@ make check_php_dependencies  # composer audit
 
 The dev environment is fully containerized via Docker Compose — no host PHP, Node or `symfony` CLI required. Host dependencies: Docker + Compose, `make`, and optionally [mkcert](https://github.com/FiloSottile/mkcert) for a trusted HTTPS certificate.
 
-**`compose.yaml` / `compose.override.yaml` services:**
+**`compose.yaml` services:**
 - **`php`** — `app_php` Dockerfile stage (`php:8.5-fpm-alpine`); project bind-mounted at `/srv`; PHP-FPM listens on a unix socket shared with nginx through the `php-socket` volume. Also mounts `~/.ssh` and the SSH agent socket (for `deploy/prod`) and a `composercache` volume. All PHP CLI commands run here.
 - **`nginx`** — `app_nginx` stage (`nginx:1-alpine`); serves `public/` (read-only mount) and passes `index.php` to PHP-FPM. Port 80 redirects (302) to 443. Site on **https://localhost**.
-- **`assets`** — `node:24-alpine`, profile `node` (never started by `up`): used by `make` through `docker compose run --rm assets` for npm/npx (install, Vite build, ESLint, Marp build). `make assets/watch` runs the Vite dev server in it with `--service-ports` (port **5173** published).
-- **`slides`** — `marpteam/marp-cli`; Marp watch server on **http://localhost:8080** (`make slides/start`).
+- **`assets`** — `node:24-alpine`, profile `node` (never started by `up`): used by `make` through `docker compose run --rm assets` for npm/npx (install, Vite build, ESLint). `make assets/watch` runs the Vite dev server in it with `--service-ports` (port **5173** published).
 - **`mailpit`** — catches the mails sent in dev: **http://localhost:8025**.
 
-**Host user, not root:** `php`, `assets` and `slides` run with the host UID/GID, so everything they write in the bind-mounted project (`vendor/`, `node_modules/`, `var/`…) belongs to the host user. The `Makefile` exports `UID`/`GID` (`id -u`/`id -g`); `compose.yaml` passes them as build args to the `php` image (user `app`, home `/home/app`), as `user:` to `assets` and as `MARP_USER` to `slides`. Without `make` (raw `docker compose`), they default to 1000. **After a UID change, rebuild** (`make build`) — and if `php-socket`/`composercache` were created by another user, remove them (`docker volume rm remij_php-socket remij_composercache`). nginx keeps its own users (it only reads `public/`).
+**Host user, not root:** `php` and `assets` run with the host UID/GID, so everything they write in the bind-mounted project (`vendor/`, `node_modules/`, `var/`…) belongs to the host user. The `Makefile` exports `UID`/`GID` (`id -u`/`id -g`); `compose.yaml` passes them as build args to the `php` image (user `app`, home `/home/app`) and as `user:` to `assets`. Without `make` (raw `docker compose`), they default to 1000. **After a UID change, rebuild** (`make build`) — and if `php-socket`/`composercache` were created by another user, remove them (`docker volume rm remij_php-socket remij_composercache`). nginx keeps its own users (it only reads `public/`).
 
 **HTTPS:** nginx reads `docker/nginx/certs/localhost.pem` + `localhost-key.pem` (bind-mounted, `*.pem` gitignored). `make certs` creates them with mkcert on the host (`mkcert -install` puts its CA in the host trust stores — that host step is why mkcert is not run inside Docker: a CA installed in a container is trusted by nobody). Without them, `docker/nginx/docker-entrypoint.d/40-ssl-certificate.sh` generates a self-signed certificate at nginx startup (browser warning) so a fresh clone still starts.
 
-**`.env.docker.local`** (gitignored by `/.env.*.local`, optional — `required: false`) is loaded with `env_file` into `php`, `assets` and `slides`. It holds `FONTAWESOME_PACKAGE_TOKEN`, used by `.npmrc` to install Font Awesome Pro from its private registry.
+**`.env.docker.local`** (gitignored by `/.env.*.local`, optional — `required: false`) is loaded with `env_file` into `php` and `assets`. It holds `FONTAWESOME_PACKAGE_TOKEN`, used by `.npmrc` to install Font Awesome Pro from its private registry.
 
 **`Dockerfile`** (multi-stage):
 - **`app_php`** — extensions (intl, zip, apcu, opcache, gd, imagick, exif, ftp, curl), git/make/openssh, Composer, the **`node` binary** (copied from `node:24-alpine`, + `libstdc++`), `docker/php/` config (`conf.d/app.ini`, `php-fpm.d/zz-docker.conf`, `entrypoint.sh`), then the `app` user.
@@ -126,7 +123,6 @@ Content types and their source directories are configured in `config/packages/st
 - `App\Domain\Article\Model\Article` ← `content/articles/`
 - `App\Domain\Publication\Model\Author` ← `content/authors/`
 - `App\Domain\Page\Model\Page` ← `content/pages/`
-- `App\Domain\Page\Model\Section` ← `content/sections/`
 - `App\Domain\Tutorial\Model\Tutorial` ← `content/tutoriels/` avec `depth: '== 0'` (fichiers racine)
 - `App\Domain\Tutorial\Model\Chapter` ← `content/tutoriels/` avec `depth: '>= 1'` (fichiers en sous-dossier)
 
@@ -244,7 +240,7 @@ Règles :
 ### Video Content (`content/videos/`)
 
 All content related to video productions (YouTube, conferences, workshops) lives under `content/videos/`. Each video gets its own subdirectory containing up to three files:
-- `slides.md` — Marp presentation source
+- `slides.md` — presentation source (Marp syntax)
 - `script.md` — spoken script for the recording
 - `textes.md` — supporting texts (YouTube description, social media posts)
 
@@ -261,6 +257,8 @@ content/videos/
 
 A series can nest: `cours/Symfony/5-doctrine/` contains both `slides.md` (the top-level episode) and subdirectories for sub-episodes (`5-1-install/`, `5-2-entite/`, …).
 
+**Slides are only stored here, no longer compiled by the project** (Marp CLI, its `slides` Compose service, the `slides/*` Make targets and the `remij` theme were removed). `content/videos/` is not a Stenope provider: nothing under it ends up on the site.
+
 **Slides front matter** uses Marp directives (not Stenope YAML):
 ```yaml
 ---
@@ -271,18 +269,7 @@ header: "Slide header"
 ---
 ```
 
-**Assets for slides:**
-- Theme CSS: `assets/styles/slides/theme.css` (registered as custom Marp theme `remij`)
-- Shared images: `assets/images/slides/` (copied to `slides/images/` during build)
-
-#### Slides compilation
-
-Slides are compiled with [Marp CLI](https://github.com/marp-team/marp-cli) (configured in `package.json`):
-```shell
-make slides/start   # Watch mode via Docker (marpteam/marp-cli image, port 8080)
-make slides/build   # Copy images to slides/images/, then npx marp (assets container)
-```
-The `marp` config in `package.json`: `inputDir: ./content/videos`, `glob: **/slides.md`, `output: ./slides`, `themeSet: ./assets/styles/slides`, theme `remij`, lang `fr`.
+**Images used by the slides:** `assets/images/slides/`. Being under `assets/images/`, they are still copied by Vite/Reprise into `public/build/images/` and by `cp -r assets/images/ build/` into the static site.
 
 ### Responders (`src/Responder/`)
 
@@ -315,7 +302,7 @@ AbstractResponder                  ← base commune : injecte ControllerHelper::
 
 ### Actions (`src/Action/`)
 
-Un fichier par action, organisé en sous-dossiers. Chaque action est une `readonly class` avec une seule méthode `__invoke()`. Les actions se limitent à : récupérer les données via le Repository, invoquer le Responder — `($this->responder)(...)` (ou `$responder(...)` quand le Responder est injecté en argument de méthode). `ContactAction` reste minimal : il récupère la page `contact` et passe la `Request` à `ContactResponder::__invoke()` — c'est le Responder qui gère le formulaire (flash, redirect, status 422) via les closures `addFlash`/`redirectToRoute` d'`AbstractResponder`.
+Un fichier par action, organisé en sous-dossiers. Chaque action est une `readonly class` avec une seule méthode `__invoke()`. Les actions se limitent à : récupérer les données via le Repository, invoquer le Responder — `($this->responder)(...)` (ou `$responder(...)` quand le Responder est injecté en argument de méthode). `ContactAction` reste minimal : il passe la `Request` à `ContactResponder::__invoke()` — c'est le Responder qui gère le formulaire (flash, redirect, status 422) via les closures `addFlash`/`redirectToRoute` d'`AbstractResponder`.
 
 **Convention de nommage des routes :** préfixées par le sous-dossier (ex: `seo_robots`, `seo_sitemap`). Exception explicite : `Publication/RssAction` conserve le nom `rss` (pas de préfixe `publication_`).
 

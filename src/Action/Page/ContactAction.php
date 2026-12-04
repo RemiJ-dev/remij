@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Action\Page;
 
-use App\Domain\Page\Repository\PageRepository;
 use App\Responder\Page\ContactResponder;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,11 +24,8 @@ readonly class ContactAction
     #[Route('/contact', name: 'page_contact', methods: ['GET', 'POST'])]
     public function __invoke(
         Request $request,
-        PageRepository $pageRepository,
         ContactResponder $responder,
     ): Response {
-        $page = $pageRepository->findBySlug('contact');
-
-        return $responder($page, $request);
+        return $responder($request);
     }
 }

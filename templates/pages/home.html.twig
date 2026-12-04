@@ -1,19 +1,10 @@
-{% set page = content_get('App\\Domain\\Page\\Model\\Page', 'home') %}
-
-{% set pageTitle = page.title %}
-
 {% extends 'base.html.twig' %}
 
-{% block meta_title page.title %}
-
-{% block meta %}
-    {{ parent() }}
-{% endblock %}
+{% block meta_title 'RémiJ - Développement web, spécialisé PHP et Symfony, basé à Champagne-en-Valromey' %}
 
 {% block content %}
     <section class="section">
         <h1><span>Développement Symfony,<br>Formation et accompagnement</span></h1>
-{#        {{ page.content|raw }}#}
         <p class="fs-4">
             Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet <a href="#">dolore</a> magna aliquam erat volutpat.
         </p>
@@ -130,12 +121,4 @@
             </div>
         </div>
     </section>
-
-   {# {% for section in sections %}
-        {{ include('pages/sections/' ~ section.type.value ~ '.html.twig', {
-            section: section,
-            page: page,
-        }, with_context=false) }}
-    {% endfor %}#}
-
 {% endblock %}

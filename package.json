@@ -18,7 +18,6 @@
     "@fortawesome/fontawesome-pro": "^7.3.1",
     "@hotwired/stimulus": "^3.0.0",
     "@hotwired/turbo": "^7.1.0 || ^8.0",
-    "@marp-team/marp-cli": "^4.5.1",
     "@popperjs/core": "^2.11.8",
     "@symfony/reprise": "^1.5.0",
     "@symfony/ux-turbo": "file:vendor/symfony/ux-turbo/assets",
@@ -32,17 +31,6 @@
   },
   "scripts": {
     "dev": "vite",
-    "build:assets": "vite build",
-    "build": "npx marp"
-  },
-  "marp": {
-    "inputDir": "./content/videos",
-    "output": "./slides",
-    "glob": "**/slides.md",
-    "themeSet": "./assets/styles/slides",
-    "html": true,
-    "lang": "fr",
-    "theme": "remij",
-    "class": "invert"
+    "build": "vite build"
   }
 }
