@@ -9,6 +9,7 @@ import '@fortawesome/fontawesome-pro/css/fontawesome.css';
 import '@fortawesome/fontawesome-pro/css/sharp-solid.css';
 import '@fortawesome/fontawesome-pro/css/sharp-light.css';
 import '@fortawesome/fontawesome-pro/css/sharp-regular.css';
+import '@fortawesome/fontawesome-pro/css/brands.css';
 
 // Applied immediately to prevent flash of wrong theme
 const stored = localStorage.getItem('theme');

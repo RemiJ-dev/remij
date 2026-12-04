@@ -2,6 +2,8 @@
 //// Link ////
 //////////////
 
+@use "@fortawesome/fontawesome-pro/scss/fa";
+
 .link-light {
     color: var(--color-link-light) !important;
 
@@ -9,5 +11,23 @@
     &:active,
     &:focus {
         color: color-mix(in oklab, var(--color-link-light) 80%, white 20%) !important;
+    }
+}
+
+a[target="_blank"]:not(.no-external-icon, :has(img, svg, picture, i))::after {
+    --fa: #{fa.fa-content(fa.$var-external-link)};
+
+    content: var(--fa) / " (nouvel onglet)";
+    display: inline-block;
+    margin-inline-start: .25em;
+    font: var(--fa-font-sharp-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-decoration: none;
+}
+
+@supports not (content: ""/"") {
+    a[target="_blank"]:not(.no-external-icon, :has(img, svg, picture, i))::after {
+        content: var(--fa);
     }
 }

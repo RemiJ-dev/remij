@@ -16,8 +16,14 @@
         list-style: none;
         margin: 0 0 0 0.2rem;
 
-        li:not(:last-child) {
-            margin-bottom: 1rem;
+        li {
+            &:not(:last-child) {
+                margin-bottom: 1rem;
+            }
+
+            i {
+                color: var(--color-primary);
+            }
         }
     }
 }
