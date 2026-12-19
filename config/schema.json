@@ -2214,7 +2214,8 @@
                                                                         },
                                                                         {
                                                                             "type": [
-                                                                                "boolean"
+                                                                                "boolean",
+                                                                                "string"
                                                                             ]
                                                                         }
                                                                     ]
@@ -2644,7 +2645,8 @@
                                                                                     },
                                                                                     {
                                                                                         "type": [
-                                                                                            "boolean"
+                                                                                            "boolean",
+                                                                                            "string"
                                                                                         ]
                                                                                     }
                                                                                 ]
@@ -2924,13 +2926,26 @@
                                 "additionalProperties": {
                                     "anyOf": [
                                         {
-                                            "$ref": "#/$defs/types/object_null_or_true",
+                                            "$ref": "#/$defs/types/object",
                                             "properties": {
                                                 "value": {
                                                     "$ref": "#/$defs/types/variable"
                                                 }
                                             },
                                             "additionalProperties": false
+                                        },
+                                        {
+                                            "$ref": "#/$defs/types/array"
+                                        },
+                                        {
+                                            "$ref": "#/$defs/types/object",
+                                            "propertyNames": {
+                                                "not": {
+                                                    "enum": [
+                                                        "value"
+                                                    ]
+                                                }
+                                            }
                                         },
                                         {
                                             "type": [
@@ -4598,6 +4613,9 @@
                                 ],
                                 "description": "Whether the continuous profiler is started and stopped manually (\"manual\") or runs while a sampled transaction is active (\"trace\")."
                             },
+                            "profiler_factory": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
                             "enable_logs": {
                                 "$ref": "#/$defs/types/boolean"
                             },
@@ -4755,6 +4773,9 @@
                             "http_compression": {
                                 "$ref": "#/$defs/types/boolean"
                             },
+                            "http_enable_curl_share_handle": {
+                                "$ref": "#/$defs/types/boolean"
+                            },
                             "capture_silenced_errors": {
                                 "$ref": "#/$defs/types/boolean"
                             },
@@ -4898,6 +4919,63 @@
                             "isolate_breadcrumbs_by_message": false,
                             "isolate_context_by_message": false
                         }
+                    },
+                    "scheduler": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "excluded_messages": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/array_null_or_true",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/object_null_or_true",
+                                                "additionalProperties": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            }
+                                        ],
+                                        "description": "Message classes, commands, service calls or monitor slugs that are not monitored. Values wrapped in slashes are regular expressions."
+                                    }
+                                },
+                                "patternProperties": {
+                                    "^excluded_message$": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/scalar"
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/array_null_or_true",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                },
+                                                "description": "Message classes, commands, service calls or monitor slugs that are not monitored. Values wrapped in slashes are regular expressions."
+                                            }
+                                        ]
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "excluded_messages": []
+                        },
+                        "description": "Sends cron check-ins for every recurring message of the Symfony Scheduler."
                     },
                     "tracing": {
                         "anyOf": [
@@ -6034,39 +6112,7 @@
                             "globals": {
                                 "$ref": "#/$defs/types/object_null_or_true",
                                 "additionalProperties": {
-                                    "anyOf": [
-                                        {
-                                            "$ref": "#/$defs/types/object_null_or_true",
-                                            "properties": {
-                                                "value": {
-                                                    "$ref": "#/$defs/types/variable"
-                                                },
-                                                "message": {
-                                                    "$ref": "#/$defs/types/string_null"
-                                                },
-                                                "parameters": {
-                                                    "$ref": "#/$defs/types/object_null_or_true",
-                                                    "additionalProperties": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    }
-                                                },
-                                                "domain": {
-                                                    "$ref": "#/$defs/types/string_null"
-                                                }
-                                            },
-                                            "patternProperties": {
-                                                "^parameter$": {
-                                                    "$ref": "#/$defs/types/variable"
-                                                }
-                                            },
-                                            "additionalProperties": false
-                                        },
-                                        {
-                                            "type": [
-                                                "string"
-                                            ]
-                                        }
-                                    ]
+                                    "$ref": "#/$defs/types/variable"
                                 },
                                 "description": "Global parameters.",
                                 "examples": [
@@ -6479,6 +6525,28 @@
                             "enabled": false
                         }
                     },
+                    "clock": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        }
+                    },
                     "html": {
                         "anyOf": [
                             {
@@ -6712,11 +6780,9 @@
                                             }
                                         ],
                                         "default": [
-                                            [
-                                                "-",
-                                                "*",
-                                                "+"
-                                            ]
+                                            "-",
+                                            "*",
+                                            "+"
                                         ]
                                     }
                                 },

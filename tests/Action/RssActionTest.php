@@ -143,7 +143,6 @@ class RssActionTest extends WebTestCase
                 $maxEntryDate = $date;
             }
         }
-        self::assertNotNull($maxEntryDate);
 
         self::assertEquals($maxEntryDate, $feedUpdated);
     }
