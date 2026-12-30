@@ -1,9 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="b" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.488 185.643">
-  <g id="c" data-name="Calque 2">
-    <g>
-      <polygon points="612.488 0 312.58 0 207.491 109.042 513.031 109.042 612.488 5.844 612.488 0" fill="#333d42" stroke-width="0"/>
-      <polygon points="178.914 0 0 185.643 13.889 185.643 192.803 0 178.914 0" fill="#262e30" stroke-width="0"/>
-    </g>
-  </g>
+<svg id="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.488 185.643">
+  <style>
+    .shade { fill: #262e30; }
+    .tint { fill: #333d42; }
+    :target .shade { fill: #e2e7ea; }
+    :target .tint { fill: #f0f3f5; }
+  </style>
+  <polygon class="tint" points="612.488 0 312.58 0 207.491 109.042 513.031 109.042 612.488 5.844 612.488 0" stroke="none"/>
+  <polygon class="shade" points="178.914 0 0 185.643 13.889 185.643 192.803 0 178.914 0" stroke="none"/>
 </svg>

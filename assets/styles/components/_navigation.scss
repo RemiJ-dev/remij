@@ -5,6 +5,10 @@
 @use '../vendors/bootstrap/bootstrap' as *;
 @use '../base/mixins' as mixins;
 
+.navbar {
+    z-index: 2;
+}
+
 .navbar-brand {
     display: flex;
     margin-bottom: 0;
@@ -61,7 +65,7 @@
 }
 
 .nav-link {
-    color: var(--color-white);
+    color: var(--color-text);
     font-size: 1em;
     text-decoration: none;
     white-space: nowrap;
@@ -181,10 +185,28 @@
     }
 }
 
+
+:root,
+:root[data-bs-theme="dark"] {
+    --theme-dropdown-bg: var(--color-gray-800);
+
+    .navbar-theme-dropdown .nav-link i {
+        color: var(--color-white);
+    }
+}
+
+:root[data-bs-theme="light"] {
+    --theme-dropdown-bg: var(--color-gray-300);
+
+    .navbar-theme-dropdown .nav-link i {
+        color: var(--color-gray-700);
+    }
+}
+
 .navbar-theme-dropdown {
     .nav-link {
         align-items: center;
-        background-color: var(--color-gray-900);
+        background-color: var(--theme-dropdown-bg);
         border: 0;
         border-radius: var(--bs-border-radius-pill);
         font-size: var(--font-size-sm);

@@ -4,38 +4,40 @@
 
 @use '../vendors/bootstrap/bootstrap' as *;
 
-@include media-breakpoint-up(md) {
-    html {
-        background-color: var(--color-dark);
-    }
+html {
+    background-color: var(--color-bg);
+}
 
+body {
+    color: var(--color-text);
+}
+
+@include media-breakpoint-up(md) {
     body {
         --bg-top-height: 30vw;
+        --bg-top-image: url("../../images/layout/bg-element-top.svg");
+        --bg-pattern: url("../../images/layout/bg-content.svg");
 
+        [data-bs-theme="light"] & {
+            --bg-top-image: url("../../images/layout/bg-element-top.svg#light");
+            --bg-pattern: url("../../images/layout/bg-content.svg#light");
+        }
+
+        background-color: var(--color-bg);
         background-image:
-            url('../../images/layout/bg-element-top.svg'),
-            linear-gradient(var(--color-dark), var(--color-dark)),
-            url('../../images/layout/bg-content.svg');
-
+            var(--bg-top-image),
+            linear-gradient(var(--color-bg), var(--color-bg)),
+            var(--bg-pattern);
         background-position:
             right top,
             top center,
             center var(--bg-top-height);
-
-        background-repeat:
-            no-repeat,
-            no-repeat,
-            repeat-y;
-
+        background-repeat: no-repeat, no-repeat, repeat-y;
         background-size:
             var(--bg-top-height) auto,
             auto var(--bg-top-height),
             100vw auto;
-
-        background-attachment:
-            local;
-
-        background-color: var(--bg-color);
+        background-attachment: local;
     }
 }
 

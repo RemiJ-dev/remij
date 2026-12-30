@@ -4,6 +4,20 @@
 
 @use '../vendors/bootstrap/bootstrap' as *;
 
+
+:root,
+:root[data-bs-theme="dark"] {
+    --bg-menu-highlight: var(--color-primary);
+    --bg-line: var(--color-white, #fff);
+    --bg-accent: var(--color-primary, #b74fb2);
+}
+
+:root[data-bs-theme="light"] {
+    --bg-menu-highlight: #c65fc1;
+    --bg-line: var(--color-gray-700, #495057);
+    --bg-accent: var(--color-primary, #b74fb2);
+}
+
 .bg-visual {
     position: absolute;
     z-index: -1;
@@ -99,12 +113,24 @@
 
 .bg-left,
 .bg-right {
+    pointer-events: none;
+
+    > svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.bg-left,
+.bg-right {
     position: absolute;
     z-index: 0;
     overflow: hidden;
     width: calc(var(--container-margin) - 1rem);
 
-    img {
+    span {
+        display: block;
         max-width: 10rem;
     }
 }
@@ -112,16 +138,16 @@
 .bg-left {
     left: 0;
 
-    img {
+    span {
         margin-top: 16rem;
     }
 }
 
 .bg-right {
     right: 0;
-    text-align: right;
 
-    img {
+    span {
+        margin-left: auto;
         margin-top: 6rem;
     }
 }

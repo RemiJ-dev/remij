@@ -9,15 +9,16 @@ $theme-colors: (
     'white': #fff,
     'gray': #6c757d,
     'gray-dark': #343a40,
-    'gray-100': #f8f9fa,
+    'gray-100': #f6f7f9,
     'gray-200': #e9ecef,
     'gray-300': #dee2e6,
     'gray-400': #ced4da,
     'gray-500': #adb5bd,
     'gray-600': #6c757d,
     'gray-700': #333D42,
+    'gray-800': #262a30,
     'gray-900': #212529,
-    'light': #f8f9fa,
+    'light': #f6f7f9,
     'dark': #2a3338,
     'red': #dc3545,
     'orange': #d7931e,
@@ -30,13 +31,21 @@ $theme-colors: (
     'info': #0dcaf0,
     'warning': #ffc107,
     'danger': #dc3545,
-    'test': #eee,
+    'bg': #fff,
+    'bg-element': #f6f7f9,
+    'bg-nav': hsla(210, 12%, 100%, 0.5),
+    'text': #212529,
+    'title': #2a3338,
     'link-light': #43bbf4,
     'link-dark': #3f91f4,
 );
 
 $theme-colors-dark-overrides: (
-    'test': #2a3338,
+    'bg': #2a3338,
+    'bg-element': #333D42,
+    'bg-nav': hsla(210, 12%, 10%, 0.9),
+    'text': #fff,
+    'title': #fff,
 );
 
 $theme-colors-dark: map.merge(
@@ -49,10 +58,14 @@ $theme-colors-dark: map.merge(
     @each $name, $value in $theme-colors {
         --color-#{$name}: #{$value};
     }
+
+    --card-glass-color: hsla(210, 12%, 85%, 0.2);
 }
 
 [data-bs-theme='dark'] {
     @each $name, $value in $theme-colors-dark-overrides {
         --color-#{$name}: #{$value};
     }
+
+    --card-glass-color: hsla(210, 12%, 10%, 0.2);
 }

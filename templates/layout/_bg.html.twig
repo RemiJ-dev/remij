@@ -3,9 +3,16 @@
 {#<img src="{{ asset('images/layout/bg-element-right-1.svg') }}" alt="" class="bg-visual bg-visual--right-1">#}
 
 {#<div class="bg-main"></div>#}
-<div class="bg-left">
+{#<div class="bg-left">
     <img src="{{ asset('images/layout/bg-element-left.svg') }}" alt="">
 </div>
 <div class="bg-right">
     <img src="{{ asset('images/layout/bg-element-right.svg') }}" alt="">
+</div>#}
+
+<div class="bg-left" aria-hidden="true">
+    <span>{{ 'images/layout/bg-element-left.svg'|inline }}</span>
+</div>
+<div class="bg-right" aria-hidden="true">
+    <span>{{ 'images/layout/bg-element-right.svg'|inline }}</span>
 </div>

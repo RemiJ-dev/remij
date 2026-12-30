@@ -41,7 +41,7 @@
         }
 
         &:is(:hover, :focus-visible) {
-            left: var(--spacer-1);
+            padding-left: var(--spacer-3);
 
             &::after {
                 background-color: var(--color-white);

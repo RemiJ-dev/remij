@@ -2,39 +2,75 @@
 //// Card ////
 //////////////
 
+@use 'sass:map';
 @use '../vendors/bootstrap/bootstrap' as *;
 
+:root {
+    --card-on-primary: var(--color-white, white);
+}
+
+:root,
+[data-bs-theme="dark"] {
+    --card-neutral-bg: var(--color-white, white);
+    --card-neutral-border: var(--color-white, white);
+    --card-on-glass: var(--color-white, white);
+    --card-bg-element: var(--color-gray-700);
+}
+
+[data-bs-theme="light"] {
+    --card-neutral-bg: var(--color-gray-200);
+    --card-neutral-border: var(--color-gray-300, #adb5bd);
+    --card-on-glass: var(--color-text, var(--color-gray-900));
+    --card-bg-element: var(--color-gray-100);
+}
+
 .card-corner {
-    // Dimensions
     --card-corner-size: var(--spacer-6);
     --card-border-width: 0.15rem;
-
-    // Colors
-    --card-color: var(--color-white);
-    --card-corner-color: var(--color-gray-300);
-    --card-title-color: var(--color-primary);
+    --card-accent: initial;
+    --card-color: var(--card-accent, var(--card-neutral-bg));
+    --card-title-color: var(--color-primary, var(--bs-primary));
     --card-text-color: var(--color-gray-900);
+    --card-corner-color: color-mix(
+        in srgb, var(--card-color), black var(--card-fold-shade, 15%)
+    );
 
     counter-increment: card-number;
     position: relative;
 
-    ///////////////////
-    //// Structure ////
-    ///////////////////
+    @each $name, $value in $theme-colors {
+        &.card--#{$name},
+        &.card-corner--#{$name} {
+            --card-accent: var(--color-#{$name}, var(--bs-#{$name}, #{$value}));
+            --card-title-color: var(--card-text-color);
+
+            --card-text-color: var(--card-on-#{$name}, #{color-contrast($value)});
+        }
+    }
+
+    @if not map.has-key($theme-colors, 'pink') {
+        &.card-corner--pink,
+        &.card--pink {
+            --card-accent: var(--color-primary, var(--bs-primary));
+            --card-title-color: var(--color-white, white);
+            --card-text-color: var(--color-white, white);
+        }
+    }
 
     .card-content-wrapper {
         position: relative;
 
         &::before {
             backdrop-filter: blur(0);
-            color: color-mix(in srgb, var(--color-gray-700) 30%, transparent);
+            //color: color-mix(in srgb, var(--card-bg-element) 30%, transparent);
+            color: var(--card-bg-element);
             content: counter(card-number, decimal-leading-zero);
-            font-size: 18rem;
+            font-size: 6rem;
             font-weight: var(--font-weight-bold);
-            left: -0.5rem;
+            left: var(--spacer-4);
             line-height: 1;
             position: absolute;
-            top: -2.5rem;
+            top: 0;
 
             @include media-breakpoint-down(md) {
                 font-size: 50vw;
@@ -52,7 +88,7 @@
     }
 
     .card-bg-corner {
-        backdrop-filter: blur(var(--card-glass-blur));
+        backdrop-filter: blur(var(--card-glass-blur, 0px));
         display: flex;
         height: var(--card-corner-size);
         justify-content: flex-end;
@@ -72,7 +108,7 @@
     .card-title {
         color: var(--card-title-color);
         max-width: calc(100% - var(--card-corner-size) - var(--spacer-4));
-        padding: var(--spacer-3) var(--spacer-4) 0;
+        padding: var(--spacer-4) var(--spacer-4) 0;
         position: relative;
 
         :is(h2, h3, h4, h5, h6) {
@@ -83,7 +119,7 @@
     .card-content {
         color: var(--card-text-color);
         margin-top: -0.5px;
-        padding: var(--spacer-3) var(--spacer-4);
+        padding: var(--spacer-4) var(--spacer-4) var(--spacer-3);
         position: relative;
     }
 
@@ -105,58 +141,30 @@
         }
     }
 
-    ////////////////////////
-    //// Color variants ////
-    ////////////////////////
-
-    &--primary,
-    &--pink {
-        --card-color: var(--color-primary);
-        --card-corner-color: var(--color-primary-darker);
-        --card-title-color: var(--color-white);
-        --card-text-color: var(--color-white);
-    }
-
-    ///////////////////////
-    //// Filled style ////
-    ///////////////////////
-
-    &:not(.card-corner--outlined) {
+    &:not(.card--outlined, .card-corner--outlined) {
         .card-bg,
         .card-bg-corner {
             background-color: var(--card-color);
         }
 
-        .card-title {
-            :is(h2, h3, h4, h5, h6) {
-                font-weight: var(--font-weight-medium);
-            }
+        .card-title :is(h2, h3, h4, h5, h6) {
+            font-weight: var(--font-weight-medium);
         }
     }
 
-    /////////////////////////
-    //// Outlined style ////
-    /////////////////////////
+    &.card--outlined,
+    &.card-corner--outlined {
+        --card-color: var(--card-accent, var(--card-neutral-border));
+        --card-title-color: var(--card-accent, var(--card-on-glass));
+        --card-text-color: var(--card-on-glass);
+        --card-transition: var(--highlight-duration, 1s) ease;
 
-    &--outlined {
-        --card-corner-color: var(--card-color);
-        --card-title-color: var(--card-color);
-        --card-text-color: var(--color-white);
-
-        // Highlight
         --card-outline-color: color-mix(
             in srgb,
             var(--card-color) var(--highlight-opacity, 100%),
             transparent
         );
-
-        --card-outline-corner-color: color-mix(
-            in srgb,
-            var(--card-corner-color) var(--highlight-opacity, 100%),
-            transparent
-        );
-
-        --card-transition: var(--highlight-duration, 1s) ease;
+        --card-corner-color: var(--card-outline-color);
 
         .card-title,
         .card-content,
@@ -173,27 +181,24 @@
         }
 
         .card-bg {
-            border-width: 0 var(--card-border-width) var(--card-border-width) var(--card-border-width);
+            border-width: 0 var(--card-border-width) var(--card-border-width);
 
             &::before {
-                backdrop-filter: blur(var(--card-glass-blur));
-                background-color: var(--card-glass-color);
+                backdrop-filter: blur(var(--card-glass-blur, 0px));
+                background-color: var(--card-outline-bg, transparent);
                 content: '';
-                display: block;
-                height: 100%;
+                inset: 0;
                 position: absolute;
-                width: 100%;
             }
         }
 
         .card-bg-corner {
-            background-color: var(--card-glass-color);
+            background-color: var(--card-outline-bg, transparent);
             border-width: var(--card-border-width) 0 0 var(--card-border-width);
             left: calc(-1 * var(--card-border-width));
             width: calc(100% - var(--card-corner-size) + var(--card-border-width) * 2);
 
             .svgbox {
-                color: var(--card-outline-corner-color);
                 transition: color var(--card-transition);
 
                 svg {
